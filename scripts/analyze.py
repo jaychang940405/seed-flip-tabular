@@ -11,6 +11,7 @@ Outputs (in --results):
     agreement_curves.csv            RQ3 agreement and tie rate per dataset and k
     table3_variance.csv             Table 3 (RQ4), per dataset; table3_variance_summary.csv
     table4_protocols.csv            Table 4 (RQ5), averaged; table4_protocols_by_dataset.csv
+    table5_normal_approx.csv        E1 (exploratory, v1.3): Phi(-|d|) vs observed flip rate
     summary.json                    headline numbers (main = distinguishable; `all` = appendix)
 """
 from __future__ import annotations
@@ -28,9 +29,10 @@ import pandas as pd  # noqa: E402
 import yaml  # noqa: E402
 
 from seedflip.analysis import (agreement_curves, flip_table, min_k_table,  # noqa: E402
-                               paired_differences, protocol_summary, protocol_table,
+                               normal_approx_summary, normal_approx_table, paired_differences, protocol_summary, protocol_table,
                                spearman_with_ci, variance_summary, variance_table)
-from seedflip.plots import fig_agreement_vs_k, fig_flip_vs_effect  # noqa: E402
+from seedflip.plots import (fig_agreement_vs_k, fig_flip_vs_effect,  # noqa: E402
+                           fig_normal_approx)
 
 
 def _clean(o):
@@ -88,6 +90,10 @@ def main() -> None:
     t4 = protocol_summary(t4d)
     t4.to_csv(res / "table4_protocols.csv", index=False)
 
+    # E1 (exploratory, plan v1.3 section 13)
+    t5 = normal_approx_table(D, t1, acfg)
+    t5.to_csv(res / "table5_normal_approx.csv", index=False)
+
     mlp = raw[raw["model"] == "mlp"]
     small_d = t2[t2["abs_d"] < 1]
     p = t4[t4["subset"] == "distinguishable"].set_index("protocol")["mean_wrong_rate"]
@@ -108,17 +114,20 @@ def main() -> None:
             "mean_flip_rate": t1["flip_rate"].mean(),
             "spearman_absd_flip": rho_all,
         },
+        "exploratory_E1": normal_approx_summary(t5),
     }
     (res / "summary.json").write_text(json.dumps(_clean(summary), indent=2), encoding="utf-8")
 
     fig_flip_vs_effect(t1, rho_dist, figs / "fig1_flip_vs_effect.pdf")
     fig_agreement_vs_k(curves, acfg["agreement_threshold"], figs / "fig2_agreement_vs_k.pdf")
+    fig_normal_approx(t5, figs / "fig3_normal_approx.pdf")
 
     with pd.option_context("display.width", 250, "display.max_columns", 40):
         print(t1.drop(columns=["dataset_id"]).round(4).to_string(index=False), "\n")
         print(t2_all.round(3).to_string(index=False), "\n")
         print(t3s.round(3).to_string(index=False), "\n")
         print(t4.round(4).to_string(index=False), "\n")
+        print(t5.round(4).to_string(index=False), "\n")
     print(json.dumps(_clean(summary), indent=2))
 
 

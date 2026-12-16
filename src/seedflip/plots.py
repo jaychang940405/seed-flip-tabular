@@ -21,6 +21,23 @@ plt.rcParams.update({
 })
 
 
+def _label_overlaps(ax, t: pd.DataFrame, tol: float = 0.08) -> None:
+    """Name points that would otherwise sit on top of each other (same flip rate, |d| within tol)."""
+    t = t.sort_values("abs_d")
+    done = set()
+    for i, r in t.iterrows():
+        if i in done:
+            continue
+        grp = t[(t["flip_rate"] == r["flip_rate"]) & ((t["abs_d"] - r["abs_d"]).abs() <= tol)]
+        if len(grp) > 1:
+            done.update(grp.index)
+            ax.annotate(" & ".join(grp["name"]), (grp["abs_d"].mean(), r["flip_rate"]),
+                        xytext=(-6, 16), textcoords="offset points", ha="right", va="bottom",
+                        fontsize=7, color=TEXT2,
+                        arrowprops={"arrowstyle": "-", "color": TEXT2, "linewidth": 0.6,
+                                    "shrinkA": 0, "shrinkB": 4})
+
+
 def fig_flip_vs_effect(table1: pd.DataFrame, rho: dict, path) -> None:
     fig, ax = plt.subplots(figsize=(4.2, 3.0))
     for dist, color, marker, label in [(True, BLUE, "o", "Distinguishable"),
@@ -41,6 +58,7 @@ def fig_flip_vs_effect(table1: pd.DataFrame, rho: dict, path) -> None:
     ax.text(0.98, 0.66, txt, transform=ax.transAxes, ha="right", va="top", color=TEXT, fontsize=8)
     ax.legend(loc="upper right", bbox_to_anchor=(1.0, 0.50), frameon=False)
     ax.set_ylim(top=max(0.05, table1["flip_rate"].max()) * 1.08)
+    _label_overlaps(ax, table1)
     fig.savefig(path)
     plt.close(fig)
 
@@ -72,5 +90,42 @@ def fig_agreement_vs_k(curves: pd.DataFrame, threshold: float, path) -> None:
     ax.set_ylabel("Agreement with reference")
     ax.set_ylim(top=1.01)
     ax.legend(loc="lower right", frameon=False)
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def fig_normal_approx(t5: pd.DataFrame, path) -> None:
+    """E1 (exploratory): predicted vs observed single-run flip rate.
+    Colour = predictor (p_hat_30 vs p_hat_5 median with 10-90% bars); marker = distinguishable."""
+    fig, ax = plt.subplots(figsize=(4.2, 3.6))
+    lim = max(t5[["flip_adj", "p_hat_30", "p_hat5_q90"]].max().max(), 0.05) * 1.08
+    ax.plot([0, lim], [0, lim], color=TEXT2, linestyle="--", linewidth=1.0, zorder=1)
+    ax.text(lim * 0.97, lim * 0.97, "$y = x$", ha="right", va="top", color=TEXT2, fontsize=8)
+    for dist, marker in ((True, "o"), (False, "^")):
+        t = t5[t5["distinguishable"] == dist]
+        if not len(t):
+            continue
+        ax.errorbar(t["p_hat5_median"], t["flip_adj"],
+                    xerr=[t["p_hat5_median"] - t["p_hat5_q10"], t["p_hat5_q90"] - t["p_hat5_median"]],
+                    fmt="none", ecolor=ORANGE, elinewidth=0.8, alpha=0.6, zorder=2)
+        ax.scatter(t["p_hat5_median"], t["flip_adj"], s=30, c=ORANGE, marker=marker,
+                   edgecolors="white", linewidths=1.0, zorder=3)
+        ax.scatter(t["p_hat_30"], t["flip_adj"], s=30, c=BLUE, marker=marker,
+                   edgecolors="white", linewidths=1.0, zorder=4)
+    from matplotlib.lines import Line2D
+    handles = [
+        Line2D([], [], color=BLUE, marker="o", linestyle="none", label=r"$\Phi(-|d|)$, 30 runs"),
+        Line2D([], [], color=ORANGE, marker="o", linestyle="none",
+               label=r"$\Phi(-|\hat d_5|)$, 5 runs (median, 10-90%)"),
+        Line2D([], [], color=TEXT2, marker="o", linestyle="none", label="Distinguishable"),
+        Line2D([], [], color=TEXT2, marker="^", linestyle="none", label="Indistinguishable"),
+    ]
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2,
+              frameon=False, fontsize=7)
+    pad = lim * 0.02
+    ax.set_xlim(-pad, lim)
+    ax.set_ylim(-pad, lim)
+    ax.set_xlabel("Predicted flip rate")
+    ax.set_ylabel("Observed flip rate (ties count 1/2)")
     fig.savefig(path)
     plt.close(fig)

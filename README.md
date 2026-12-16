@@ -73,7 +73,8 @@ python -m venv .venv
 | Table 2：最小 k（RQ3） | `scripts/analyze.py` | `results/table2_min_k.csv`（附錄全部資料集：`table2_min_k_all.csv`） |
 | Table 3：變異拆解（RQ4） | `scripts/analyze.py` | `results/table3_variance.csv`、`table3_variance_summary.csv` |
 | Table 4：流程錯判率（RQ5） | `scripts/analyze.py` | `results/table4_protocols.csv`、`table4_protocols_by_dataset.csv` |
-| 文中的彙總數字（平均翻轉率、Spearman ρ 等） | `scripts/analyze.py` | `results/summary.json` |
+| Table 5、Figure 3：常態近似 Φ(−\|d\|) 預測翻轉率（E1，探索性、非預先登記） | `scripts/analyze.py` | `results/table5_normal_approx.csv`、`paper/figures/fig3_normal_approx.pdf` |
+| 文中的彙總數字（平均翻轉率、Spearman ρ 等） | `scripts/analyze.py` | `results/summary.json` |（E1 在 `exploratory_E1` 區塊）
 | XGBoost 確定性檢查 | `scripts/run_experiments.py` | `results/xgb_determinism.csv` |
 | 原始執行紀錄、環境 | `scripts/run_experiments.py` | `results/raw_runs.csv`、`results/env.txt` |
 

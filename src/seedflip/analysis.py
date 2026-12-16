@@ -202,3 +202,54 @@ def protocol_summary(t4: pd.DataFrame) -> pd.DataFrame:
                         "mean_correct_rate": g["correct_rate"].mean(),
                         "mean_no_winner_rate": g["no_winner_rate"].mean()})
     return pd.DataFrame(out)
+
+
+# ---------------------------------------------------------------- E1 (exploratory, plan v1.3 s.13)
+def normal_approx_table(D: pd.DataFrame, table1: pd.DataFrame, acfg: dict, k: int = 5) -> pd.DataFrame:
+    """E1: predict the single-run flip rate by Phi(-|d|).
+
+    E1a: d from all 30 runs. E1b: d estimated from k runs drawn without replacement
+    (B = n_resample draws, fresh default_rng(rng_seed) per dataset); sd = 0 gives p_hat = 0.
+    Observed value: flip_adj = flip_rate + tie_rate / 2 (the normal model has no ties).
+    """
+    from scipy.stats import norm
+
+    t1 = table1.set_index("task_id")
+    rows = []
+    for tid, g in D.groupby("task_id", sort=True):
+        x = g["D"].to_numpy()
+        rng = np.random.default_rng(acfg["rng_seed"])
+        s = x[_draw_subsets(rng, acfg["n_resample"], len(x), k)]
+        mean, sd = s.mean(axis=1), s.std(axis=1, ddof=1)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            p5 = np.where(sd > 0, norm.cdf(-np.abs(mean / sd)), 0.0)
+        r = t1.loc[tid]
+        rows.append({
+            "task_id": tid, "name": r["name"], "distinguishable": bool(r["distinguishable"]),
+            "abs_d": r["abs_d"], "flip_rate": r["flip_rate"], "tie_rate": r["tie_rate"],
+            "flip_adj": r["flip_rate"] + r["tie_rate"] / 2,
+            "p_hat_30": float(norm.cdf(-r["abs_d"])),
+            "p_hat5_median": float(np.median(p5)),
+            "p_hat5_q10": float(np.quantile(p5, 0.10)),
+            "p_hat5_q90": float(np.quantile(p5, 0.90)),
+        })
+    return pd.DataFrame(rows)
+
+
+def normal_approx_summary(t5: pd.DataFrame) -> dict:
+    from scipy.stats import pearsonr
+
+    out = {}
+    for subset, df in (("main_distinguishable", t5[t5["distinguishable"]]), ("appendix_all", t5)):
+        e = {"n": int(len(df))}
+        for label, col in (("E1a_p_hat_30", "p_hat_30"), ("E1b_p_hat5_median", "p_hat5_median")):
+            err = (df[col] - df["flip_adj"]).abs()
+            e[label] = {"mae": float(err.mean()), "max_abs_err": float(err.max()),
+                        "pearson_r": float(pearsonr(df[col], df["flip_adj"]).statistic)
+                        if len(df) >= 3 else None}
+        e["E1b_p_hat5_q10_range"] = [float(df["p_hat5_q10"].min()), float(df["p_hat5_q10"].max())]
+        e["E1b_p_hat5_q90_range"] = [float(df["p_hat5_q90"].min()), float(df["p_hat5_q90"].max())]
+        e["E1b_mean_q90_minus_q10"] = float((df["p_hat5_q90"] - df["p_hat5_q10"]).mean())
+        out[subset] = e
+    out["note"] = "Exploratory, not pre-registered (experiment-plan v1.3 section 13)."
+    return out
