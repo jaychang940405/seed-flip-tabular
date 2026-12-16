@@ -2,6 +2,105 @@
 
 > 開工前先讀 `CLAUDE.md` 與本檔。收工前在最上方新增一筆：完成了什麼、結果在哪個檔案、未解決的問題、下一步由誰做。
 
+## 2026-12-17 00:50 — Claude Code
+
+**完成了什麼**（依上一筆 Project 的 1–5 步）
+1. `.gitignore` 加 `*.pptx`；兩份 `hw3.pptx` 已 `git rm --cached` 並 amend 首次 commit（新 hash `5092e8a`，歷史中已無 pptx）。硬碟上的檔案都還在
+2. 程式依 v1.2 修改並 commit（`3ce8f9c`）：MLP `max_iter=1000`；平手算不一致並回報平手率；RQ1 平均、RQ3、H2、Fig 2 中位數只用可區分資料集；全部資料集版本另存；Fig 1 用不同標記。同時實作 RQ4、RQ5
+3. v1.2 試跑（2 個資料集，`results/pilot_v1.2/`）：**MLP 未收斂 0/60**（≤ 20%，放行）
+4. 完整 15 個資料集＋RQ1–RQ5 全部完成
+5. 回報如下
+
+**回報**
+- **總執行時間**：900 次訓練 209.6 秒（18 個 worker，i7-13700H）；分析＋畫圖數秒
+- **收斂**：MLP 未收斂 **28/450（6.2%）**，其中 **cmc 27/30**、mfeat-morphological 1/30，其餘 13 個資料集全部收斂。cmc 屬於不可區分資料集，不進主結果
+- **XGBoost 確定性**：90/90 個 (task, s) 格子成立
+- **可區分資料集：12/15**。不可區分：kr-vs-kp、breast-w、cmc
+- 對照第 2 節預先登記的門檻（只列數字，是否推翻請 Project 依第 9 節判斷）：
+  - H1：可區分資料集的平均翻轉率 **11.7%**（門檻 ≥ 10%）；平均平手率 5.6%
+  - H2：Spearman ρ(|d|, 翻轉率) = **−0.94**，95% CI [−0.99, −0.78]，n = 12（附錄全部 15 個：−0.94 [−0.99, −0.76]）
+  - H3：|d| < 1 的可區分資料集有 6 個，**6/6** 需要 k ≥ 5（mfeat-fourier 10、credit-approval 15）
+  - H4：D 的 eta²：切分 **0.825**、模型 0.038、殘差 0.137（12 個平均）；12/12 個資料集切分 > 模型。MLP accuracy：切分 0.723、模型 0.064
+  - H5：錯判率 P1 **11.75%**、P2 5.63%、P3 **3.03%**、P4 0.12%（P4 無結論率 45.3%）；P1 − P3 = **8.7 個百分點**
+
+**結果在哪個檔案**
+- 第 7 節的檔案：`results/table1_flip.csv`、`table2_min_k.csv`、`table3_variance.csv`、`table4_protocols.csv`、`raw_runs.csv`、`env.txt`；`paper/figures/fig1_flip_vs_effect.pdf`、`fig2_agreement_vs_k.pdf`
+- 額外檔案：`results/summary.json`（文中彙總數字，主結果＋附錄版）、`table2_min_k_all.csv`（附錄）、`agreement_curves.csv`（Fig 2 數據，含每個 k 的平手率）、`table3_variance_summary.csv`、`table4_protocols_by_dataset.csv`、`xgb_determinism.csv`
+- 試跑：`results/pilot_v1.1/`（max_iter=200，論文 Method 的「53 of 60」出自這裡的 `raw_runs.csv`；重現用 `configs/pilot_v1.1.yaml`）、`results/pilot_v1.2/`
+- README 已補完環境、指令、論文結果與檔案的對照表
+
+**未解決的問題（規格沒寫、我先這樣做，請確認）**
+1. **RQ5 的範圍**：v1.2 沒提到 RQ5，我比照 v1.2 原則，主結果只用可區分資料集（`subset = distinguishable`），全部資料集版本放附錄（`subset = all`）。RQ4 也兩版都有
+2. **RQ5 的平手**：P1–P3 平均差剛好為 0 時算「沒有選出勝者」，不算錯判，另外回報在 `mean_no_winner_rate`。P4 的 5 個 D 完全相同（變異數為 0）時，t 檢定沒有 p 值，算無結論
+3. **RQ5 的抽樣方式**：和 RQ3 一樣，從 30 個 (s, m) 組合不放回抽 k 個
+4. Fig 1 中 balance-scale（|d| = 3.58）和 splice（3.60）兩點幾乎重疊
+5. 論文 Method 要提到 cmc 的 MLP 在 max_iter=1000 時仍 27/30 未收斂
+
+**下一步由誰做**
+- Project：用 `results/` 填 Experiments，對照第 9 節推翻條件，確認上面 1–3
+- Claude Code：等待；需要時可加 GitHub remote 並 push（需 Jay 指示）
+
+## 2026-12-17 00:25 — Project
+
+**完成了什麼**
+- Jay 回覆 Claude Code 試跑提出的問題（全部照 Project 推薦），規格更新為 `docs/experiment-plan.md` **v1.2**（變更見第 12 節）：
+  - MLP `max_iter` 200 → 1000（試跑 53/60 未收斂）
+  - 平手算「不一致」，另報平手率
+  - RQ1 平均翻轉率、RQ3、H2 Spearman 主結果、Fig 2 中位數只用可區分資料集；全部資料集版本放附錄（`summary` 可保留兩版）
+  - Fig 1 用不同標記區分可區分／不可區分
+
+**結果在哪個檔案**
+- `docs/experiment-plan.md` v1.2
+
+**未解決的問題**
+- LaTeX 編譯：Jay 將用 Overleaf（上傳 `paper/`），Claude Code 不需處理
+
+**下一步由誰做**
+- **Claude Code**（依序）：
+  1. `.gitignore` 加入 `*.pptx`；把根目錄與 `docs/` 的 `hw3.pptx` 從 git 移除但**保留在硬碟**（`git rm --cached`），並修改首次 commit 讓歷史中也沒有投影片（尚未 push，可安全 amend）。不要刪除硬碟上的檔案
+  2. 依 v1.2 修改程式，commit 目前所有程式
+  3. 用 max_iter=1000 重跑 2 個資料集試跑；**若 MLP 未收斂比例 > 20% 就停下來回報**
+  4. 未收斂比例 ≤ 20%：放行跑完整 15 個資料集與 RQ1–RQ3（MVP），再依第 8 節做 RQ5、RQ4
+  5. 回報：收斂比例、可區分資料集數量、總執行時間；所有圖表依第 7 節檔名輸出
+- Project：拿到 `results/` 後填寫論文 Experiments，並對照第 9 節推翻條件
+
+## 2026-12-17 00:20 — Claude Code
+
+**完成了什麼**
+- `git init`（branch `main`）＋首次 commit `8a4ffa1`；`.gitignore` 加入 `~$*`。尚未設 remote
+- 建立 `.venv`（Python 3.11.4），套件版本凍結在 `requirements.txt`
+- 實作 experiment-plan v1.1 的 MVP 程式（RQ1–RQ3）：
+  - `src/seedflip/`：`data.py`（選資料集、載入）、`experiment.py`（訓練）、`analysis.py`（Table 1/2、Spearman）、`plots.py`（Fig 1/2）
+  - `configs/experiment.yaml`（所有 seed 與參數）、`configs/datasets.yaml`（程式產生的 15 個資料集）
+  - `scripts/run_experiments.py`、`scripts/analyze.py`
+- **2 個資料集試跑完成**（第 8 節 MVP-1），尚未跑完整 15 個；RQ4/RQ5（加做）尚未實作
+
+**[待查證] 項目的結果**
+- OpenML suite 99 = **OpenML-CC18**（72 個 task）✔
+- 篩選後選中的 15 個 task ID：3, 11, 14, 15, 16, 18, 22, 23, 28, 29, 31, 37, 43, 45, 49（共 47 個通過篩選，取前 15）。特徵數以「不含目標欄」計算；改成含目標欄，選出的 15 個也完全相同
+- **XGBoost 確定性檢查：成立**。同一個 s 下 5 個 m 的 accuracy 與 predict_proba（md5）完全相同，12/12 個 (task, s) 格子（`results/pilot/xgb_determinism.csv`）
+- 可重現性：用不同 worker 數（18 vs 2）重跑，`raw_runs.csv` 除 fit_time 外逐位元相同（每次訓練都固定單執行緒）
+
+**試跑結果（`results/pilot/`，只用來檢查流程，不放進論文）**
+- 資料集：kr-vs-kp（task 3，3196×36，2 類）、balance-scale（task 11，625×4，3 類）
+- 執行時間：120 次訓練 41.5 秒（18 個 worker，i7-13700H）
+- **ConvergenceWarning：MLP 53/60 次未收斂**（balance-scale 30/30、kr-vs-kp 23/30），依規格只記錄、未改 max_iter
+- kr-vs-kp：mean D = +0.0006，CI [−0.0003, 0.0016] → 不可區分；翻轉率 0.30，**平手率 0.27**
+- balance-scale：mean D = −0.091，d = −2.42 → 可區分（MLP 較好）；翻轉率 0，k = 1 即達 95%
+- 圖：`results/pilot/figures/`（試跑的圖不輸出到 `paper/figures/`）
+
+**未解決的問題（需要 Jay 決定）**
+1. **平手（D = 0）怎麼算一致率**：規格沒寫 k 次平均差剛好為 0 時算不算一致。目前算「不一致」，所以 kr-vs-kp 在 k = 1 只有 0.43。小資料、accuracy 是離散值，平手會常出現
+2. **H2 的 Spearman 用哪些資料集**：目前主結果用全部資料集，另外在 `summary_rq1_rq3.json` 附只用可區分資料集的版本
+3. **Figure 2 的中位數線**：目前含不可區分的資料集；要不要排除或分開畫
+4. MLP 大量未收斂：依規格不改，但 Limitations 應該提到
+5. `paper/main.tex` **無法編譯**：本機沒有 LaTeX（pdflatex/bibtex 都沒有）。選項：安裝 MiKTeX，或上傳 Overleaf
+6. `hw3.pptx`（根目錄與 `docs/`）已進首次 commit；repo 之後要公開，課程投影片是否該移出 repo
+
+**下一步由誰做**
+- Jay／Project：檢查試跑結果是否合理，回覆上面 1–3，放行完整 15 個資料集
+- Claude Code：放行後跑 `python scripts/run_experiments.py` 與 `python scripts/analyze.py`，完成 README
+
 ## 2026-12-16 23:50 — Project
 
 **完成了什麼**

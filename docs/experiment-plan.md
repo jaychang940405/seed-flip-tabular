@@ -1,6 +1,6 @@
-# 實驗規格 v1.1
+# 實驗規格 v1.2
 
-> 狀態：**已確認並凍結（Jay，2026-12-16 23:47）。** 第 2 節假設與第 9 節推翻條件不得依結果修改；任何變更需 Jay 同意並在此記錄版本。
+> 狀態：**v1.2 已確認（Jay，2026-12-17 00:17）。** 第 2 節假設與第 9 節推翻條件自 v1.1 起凍結、未曾修改；任何變更需 Jay 同意並記錄於第 12 節。
 > 由 Project 撰寫，Claude Code 依此實作。**要偏離規格必須先問 Jay。** 標 [待查證] 的項目請 Claude Code 實作時確認，並寫回 `docs/handoff.md`。
 > 已確認的設計決定（2026-12-16，Jay）：sklearn MLP；OpenML-CC18 小資料集；accuracy 為主要指標；兩個模型都用預設超參數；XGBoost 不開子抽樣；加入 RQ4 與 RQ5。
 > 第 2 節的假設和第 9 節的推翻條件，必須在看到完整結果**之前**確認並凍結（預先登記），之後不得依結果修改。
@@ -35,8 +35,8 @@
 
 ## 4. 比較的模型（皆用預設值，不調參）
 - XGBoost：`XGBClassifier(random_state=m, n_jobs=1)`。預設 subsample=1、colsample_bytree=1，所以預期模型 seed 對它沒有作用。
-- MLP：sklearn `MLPClassifier(random_state=m)`，其餘用預設值：hidden_layer_sizes=(100,)、adam、max_iter=200。
-- 只用 CPU。若出現 ConvergenceWarning，記錄在 `converged` 欄位，但不修改 max_iter。
+- MLP：sklearn `MLPClassifier(random_state=m, max_iter=1000)`，其餘用預設值：hidden_layer_sizes=(100,)、adam。（v1.2：max_iter 由預設 200 改為 1000，原因見第 12 節）
+- 只用 CPU。若出現 ConvergenceWarning，記錄在 `converged` 欄位；不再進一步修改 max_iter。
 - 本研究沒有「新方法 vs baseline」。被比較的對象就是這兩個模型。
 
 ## 5. Random seed
@@ -55,9 +55,9 @@
 以 (s, m) 配對計算差值 D = acc_XGB − acc_MLP。每個資料集有 30 個 D。
 
 - **參考結論**：sign(mean D)。如果 mean D 的 95% bootstrap CI 跨過 0，該資料集標為「不可區分」，在所有表格中分開報告。
-- **翻轉率（RQ1）**：sign(D) ≠ 參考結論的比例。D = 0 的組合另計為平手。
-- **標準化差距（RQ2）**：d = mean D / sd D。
-- **一致率（RQ3）**：k ∈ {1, 2, 3, 5, 10, 15}。每次不放回抽 k 個組合，取平均差的正負號，看是否與參考結論相同，重複 B 次。每個資料集回報達到 ≥ 95% 一致的最小 k。
+- **翻轉率（RQ1）**：sign(D) ≠ 參考結論的比例。D = 0 的組合另計為平手，並回報平手率。跨資料集的平均翻轉率只用**可區分**的資料集計算；不可區分的資料集另列。
+- **標準化差距（RQ2）**：d = mean D / sd D。H2 的 Spearman 主結果**只用可區分的資料集**；用全部資料集的版本放附錄（理由：不可區分資料集的 |d|≈0、翻轉率≈50%，會人為拉高相關）。
+- **一致率（RQ3）**：k ∈ {1, 2, 3, 5, 10, 15}。每次不放回抽 k 個組合，取平均差的正負號，看是否與參考結論相同，重複 B 次。**平手（k 次平均差剛好為 0）算不一致**（保守規則：沒有選出正確勝者就不算做對），另外回報各 k 的平手率。只對**可區分**的資料集計算一致率與最小 k；不可區分的資料集的參考結論無意義，只在附錄列出。
 - **變異拆解（RQ4）**：把 D 排成 6×5 表（列為 s、欄為 m），計算切分、模型、殘差各占總平方和的比例（eta²）。MLP 的 accuracy 另外做一次相同拆解。
 - **流程錯判率（RQ5）**：每種流程重抽 B 次。
   - P1：1 次
@@ -71,8 +71,8 @@
 | 編號 | 內容 | 對應 RQ | 產生的檔案 | 屬於 |
 |---|---|---|---|---|
 | Table 1 | 資料集清單，加上每個資料集的 mean D、sd D、d、CI、是否可區分、翻轉率 | RQ1 | `results/table1_flip.csv` | MVP |
-| Figure 1 | 翻轉率 vs \|d\| 散佈圖，一個點代表一個資料集，並標示 Spearman ρ | RQ2 | `paper/figures/fig1_flip_vs_effect.pdf` | MVP |
-| Figure 2 | 一致率 vs k 曲線，每個資料集一條淡色線，加上中位數粗線，並畫 95% 參考線 | RQ3 | `paper/figures/fig2_agreement_vs_k.pdf` | MVP |
+| Figure 1 | 翻轉率 vs \|d\| 散佈圖，一個點代表一個資料集；可區分與不可區分用不同標記；標示只用可區分資料集算出的 Spearman ρ | RQ2 | `paper/figures/fig1_flip_vs_effect.pdf` | MVP |
+| Figure 2 | 一致率 vs k 曲線：可區分資料集各一條淡色線，中位數粗線只用可區分資料集計算；不可區分資料集畫成灰色細線、不計入中位數；畫 95% 參考線 | RQ3 | `paper/figures/fig2_agreement_vs_k.pdf` | MVP |
 | Table 2 | 每個資料集的最小 k | RQ3 | `results/table2_min_k.csv` | MVP |
 | Table 3 | 切分、模型、殘差的變異比例 | RQ4 | `results/table3_variance.csv` | 加做 |
 | Table 4 | P1 到 P4 的錯判率與無結論率 | RQ5 | `results/table4_protocols.csv` | 加做 |
@@ -85,7 +85,8 @@
 
 ## 8. 最小可行版本與加做項目的界線
 **MVP（必須完成，目標 12/17 晚上）**
-1. 先用 2 個資料集跑通整條流程，回報給 Jay 檢查
+1. 先用 2 個資料集跑通整條流程，回報給 Jay 檢查（v1.1 已完成）
+1b. v1.2：以 max_iter=1000 用同樣 2 個資料集重新試跑；若 MLP 未收斂比例仍 > 20%，**停下來回報**，不要自行再改
 2. 跑完 15 個資料集，產生 `raw_runs.csv`
 3. 完成 RQ1 到 RQ3：Table 1、Table 2、Figure 1、Figure 2
 4. 一條指令就能重現：`scripts/run_experiments.*` 和 `scripts/analyze.*`，並寫好 README
@@ -120,3 +121,11 @@
 - 30 個組合共用 6 個切分，彼此並不獨立
 - 參考結論與重抽樣用的是同一批 30 次執行
 - 只比較一組模型，只用一個 benchmark suite
+- MLP 的 max_iter 是在試跑後調整的（見第 12 節）
+
+## 12. 變更紀錄
+| 版本 | 日期 | 變更 | 理由 |
+|---|---|---|---|
+| v1.1 | 2026-12-16 | 補上假設、MVP 界線、推翻條件；凍結第 2、9 節 | — |
+| v1.2 | 2026-12-17 | MLP max_iter 200 → 1000 | 試跑中 MLP 53/60 次未收斂，比較的會是未訓練完成的模型；此為試跑發現的設計缺陷，非依結果調整假設。論文 Method 須揭露 |
+| v1.2 | 2026-12-17 | 平手算不一致並回報平手率；RQ1 平均、RQ3、H2 主結果、Fig 2 中位數只用可區分資料集 | 規格原本未定義；不可區分資料集的參考結論無意義，納入會人為支持 H2 |
