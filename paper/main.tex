@@ -1,0 +1,155 @@
+% HW3 mini-thesis — single-column arXiv preprint style
+% Style file: arxiv.sty from https://github.com/kourgeorge/arxiv-style
+% Rule: every number in this paper must come from results/; placeholder numbers are marked [MOCK].
+\documentclass{article}
+
+\usepackage{arxiv}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{xcolor}
+\usepackage{cleveref}
+
+\graphicspath{{figures/}}
+
+% Placeholder marker: anything wrapped in \mock{} is NOT a real result.
+\newcommand{\mock}[1]{\textcolor{red}{[MOCK: #1]}}
+\newcommand{\todo}[1]{\textcolor{blue}{[TODO: #1]}}
+
+\title{How Often Does a Single Seed Flip the Verdict? \\ Seed Sensitivity of GBDT-versus-MLP Comparisons on Small Tabular Datasets}
+
+\author{
+  [TBD: Author Name] \\
+  Department of Computer Science and Information Engineering \\
+  National Central University \\
+  \texttt{[TBD: email]}
+}
+
+\renewcommand{\shorttitle}{Seed Sensitivity of GBDT-versus-MLP Comparisons}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Empirical comparisons between gradient-boosted decision trees (GBDTs) and neural networks on tabular data frequently rest on a single train/test split and a single model initialization. We ask how often such a single-seed comparison reaches the opposite conclusion to one obtained from many seeds. Using XGBoost and a multilayer perceptron (MLP) with default hyperparameters on \mock{15} small classification datasets from the OpenML-CC18 suite, we evaluate each model under a grid of 6 data-split seeds and 5 model seeds. We find that a single-seed comparison contradicts the 30-run reference verdict in \mock{X\%} of runs on average, that this flip rate falls sharply as the standardized gap between the two models grows, and that \mock{the data split} accounts for most of the variance in the performance difference. Simulating common evaluation protocols, we show that averaging over \mock{k} runs reduces the rate of wrong verdicts to \mock{Y\%}. We conclude with a concrete recommendation on the number of seeds required for small tabular benchmarks.
+\end{abstract}
+
+\keywords{reproducibility \and random seeds \and tabular data \and gradient boosting \and benchmarking}
+
+%=====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Whether gradient-boosted decision trees or neural networks are the better choice for tabular data remains an active empirical question. Large benchmark studies report that tree-based models remain state of the art on medium-sized tabular data~\citep{grinsztajn2022tree}, while a study across 176 datasets finds that, for a surprisingly high number of datasets, the performance difference between GBDTs and neural networks is negligible~\citep{mcelfresh2023neuralnets}. When the true difference between two methods is small, however, the outcome of any individual comparison becomes sensitive to sources of randomness that are unrelated to the methods themselves, such as how the data are split and how the model is initialized.
+
+This sensitivity matters because many practical comparisons---in course projects, applied papers, and internal model selection---are run once. Prior work has shown that data sampling, parameter initialization, and hyperparameter choice markedly affect benchmark results in deep learning~\citep{bouthillier2021variance}, and that scanning many random seeds makes it easy to find outlier runs that perform much better or worse than average~\citep{picard2021seed}. More broadly, methodological errors are a recognized source of irreproducible conclusions in machine-learning-based science~\citep{kapoor2022leakage}. What remains less quantified is a simple, practitioner-facing question for tabular data: \emph{if I compare a GBDT and an MLP using one random seed, how likely is my conclusion to be reversed?}
+
+We study this question on small tabular classification datasets and make the following contributions:
+\begin{itemize}
+  \item We measure the \emph{flip rate}: the fraction of single-seed comparisons whose winner disagrees with a 30-run reference verdict (RQ1), and relate it to the standardized gap between the two models (RQ2).
+  \item We estimate how many runs are needed for a comparison to agree with the reference verdict at least 95\% of the time (RQ3).
+  \item Using a factorial grid of data-split seeds and model seeds, we decompose the variance of the performance difference into split-induced and model-induced components (RQ4).
+  \item We simulate common evaluation protocols---a single run, averages over 3 or 5 runs, and a paired $t$-test over 5 runs---and report how often each declares the wrong winner (RQ5).
+\end{itemize}
+
+We deliberately keep the setting narrow: one model pair, default hyperparameters, and one benchmark suite. Our goal is not to determine which model family is better, but to quantify how reliable a typical small-scale comparison between them is.
+
+%=====================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{GBDTs versus neural networks on tabular data.}
+\citet{grinsztajn2022tree} benchmark tree-based models and deep learning methods on 45 datasets and find that tree-based models remain state of the art on medium-sized data. \citet{mcelfresh2023neuralnets} compare 19 algorithms across 176 datasets and argue that the GBDT-versus-neural-network debate is overemphasized, since for many datasets the difference is negligible or smaller than the effect of light hyperparameter tuning. They evaluate each dataset on ten OpenML train/test folds and report the standard deviation of performance across folds. Our work is complementary: rather than ranking algorithms, we ask how often the winner of a single run differs from the winner of many runs, and we separate data-split randomness from model randomness.
+
+\paragraph{Variance in machine learning benchmarks.}
+\citet{bouthillier2021variance} model the sources of variation in a benchmarking pipeline and show that data sampling, parameter initialization, and hyperparameter choice all markedly affect results; they also study the error rate of detecting improvements on five deep-learning tasks. \citet{picard2021seed} scan up to $10^4$ seeds for computer-vision architectures and show that outlier seeds are easy to find. We bring this line of analysis to small tabular datasets and to the specific GBDT-versus-MLP comparison.
+
+\paragraph{Statistical comparison of classifiers.}
+\citet{dietterich1998tests} analyzes approximate statistical tests for comparing classification algorithms, and \citet{nadeau2003inference} study inference for the generalization error when training and test sets are obtained by resampling. \todo{Verify the specific claims of these two papers before final submission.} Our RQ5 does not propose a new test; it measures how often protocols that practitioners commonly use reach the wrong verdict in our setting.
+
+%=====================================================================
+\section{Method}
+\label{sec:method}
+
+\paragraph{Datasets.}
+We draw datasets from the OpenML-CC18 benchmark suite~\citep{bischl2021openml} using a deterministic rule: we keep classification tasks with between 500 and 10{,}000 instances and at most 100 features, sort them by OpenML task ID, and take the first 15. \todo{Insert the final list from results/datasets.csv as Table 1.}
+
+\paragraph{Models and preprocessing.}
+We compare XGBoost~\citep{chen2016xgboost} and scikit-learn's \texttt{MLPClassifier}~\citep{pedregosa2011sklearn}, both with default hyperparameters. Numerical features are median-imputed and standardized; categorical features are mode-imputed and one-hot encoded. All preprocessing is fit on the training split only, and both models receive identical inputs. With default settings (\texttt{subsample}$=1$, \texttt{colsample\_bytree}$=1$), XGBoost is deterministic given the training data, so its only source of randomness in our design is the data split.
+
+\paragraph{Seed grid.}
+For each dataset we evaluate every combination of a split seed $s \in \{0,\dots,5\}$, which controls a stratified 80/20 train/test split, and a model seed $m \in \{0,\dots,4\}$, which controls model randomness. This yields 30 runs per model and dataset. For each pair $(s,m)$ we compute the paired accuracy difference
+\begin{equation}
+  D_{s,m} = \mathrm{Acc}_{\mathrm{XGB}}(s,m) - \mathrm{Acc}_{\mathrm{MLP}}(s,m).
+\end{equation}
+
+\paragraph{Reference verdict and flip rate.}
+The reference verdict for a dataset is $\operatorname{sign}(\bar{D})$, where $\bar{D}$ is the mean of the 30 paired differences. Datasets whose 95\% bootstrap confidence interval for $\bar{D}$ contains zero are labeled \emph{indistinguishable} and reported separately. The flip rate is the fraction of pairs $(s,m)$ for which $\operatorname{sign}(D_{s,m})$ differs from the reference verdict; exact ties are counted separately. We relate the flip rate to the standardized gap $d = \bar{D} / \mathrm{sd}(D)$.
+
+\paragraph{Number of runs needed.}
+For $k \in \{1,2,3,5,10,15\}$ we draw $k$ of the 30 pairs without replacement, take the sign of their mean difference, and repeat $B=1000$ times. We report the agreement rate with the reference verdict and, per dataset, the smallest $k$ reaching at least 95\% agreement.
+
+\paragraph{Variance decomposition.}
+Arranging $D_{s,m}$ as a $6 \times 5$ table, we compute the share of the total sum of squares attributable to split seeds, model seeds, and the residual. We repeat the decomposition for MLP accuracy alone.
+
+\paragraph{Evaluation protocols.}
+We simulate four protocols by resampling from the 30 runs ($B=1000$): (P1) a single run; (P2) the mean of 3 runs; (P3) the mean of 5 runs; and (P4) a paired $t$-test over 5 runs at $\alpha = 0.05$, which may also return \emph{no significant difference}. For each protocol we report the wrong-verdict rate and, for P4, the inconclusive rate.
+
+\paragraph{Reproducibility.}
+All runs use CPU only. The resampling random number generator is seeded with 12345. Every number reported in this paper is produced by the scripts in the accompanying repository from \texttt{results/raw\_runs.csv}. \todo{Add repository URL.}
+
+%=====================================================================
+\section{Experiments}
+\label{sec:experiments}
+
+\todo{All numbers in this section are placeholders until results/ is populated.}
+
+\paragraph{Flip rate (RQ1, RQ2).}
+Across \mock{15} datasets, \mock{N} were indistinguishable at the 95\% level. On the remaining datasets the mean flip rate was \mock{X\%}. \Cref{fig:flip} plots the flip rate against the standardized gap $d$.
+
+\begin{figure}[t]
+  \centering
+  % \includegraphics[width=0.6\linewidth]{fig1_flip_vs_effect.pdf}
+  \fbox{\parbox{0.6\linewidth}{\centering\vspace{2em}\mock{Figure: flip rate vs.\ standardized gap}\vspace{2em}}}
+  \caption{Flip rate of single-seed comparisons versus the standardized gap $d$. Each point is one dataset.}
+  \label{fig:flip}
+\end{figure}
+
+\paragraph{Runs needed (RQ3).}
+\mock{Describe agreement-vs-$k$ curve (Figure 2) and the distribution of the minimal $k$.}
+
+\paragraph{Sources of variance (RQ4).}
+\mock{Report Table 2: share of variance from split seed, model seed, residual.}
+
+\paragraph{Evaluation protocols (RQ5).}
+\mock{Report Table 3: wrong-verdict and inconclusive rates for P1--P4.}
+
+%=====================================================================
+\section{Limitations}
+\label{sec:limitations}
+
+Our conclusions are limited to default hyperparameters; tuning may change both the size of the gap and its variance. The 30 runs per dataset share six data splits and are therefore not fully independent. The reference verdict and the resampled protocols are computed from the same 30 runs, which may make agreement rates optimistic. Finally, we study a single model pair on small datasets from a single benchmark suite, so the results should not be extrapolated to larger datasets or other model families without further evidence.
+
+%=====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+\todo{Write after results are available: one-sentence answer to each RQ and the practical recommendation.}
+
+%=====================================================================
+\section*{AI Usage Statement}
+This project used Claude (Anthropic) through Claude Projects for topic scoping, literature search and verification, drafting the experiment specification, and drafting the text of this paper, and Claude Code for implementing the experiment and analysis code. All references were checked against arXiv or Crossref records. All reported numbers are generated by the code in the repository. \todo{Describe what the author changed in the AI-generated drafts, and where AI assistance fell short; see ai-log.md.}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

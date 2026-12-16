@@ -1,0 +1,67 @@
+# ---- Data: keep the folder, ignore its contents ----
+data/*
+!data/.gitkeep
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# ---- Large model / array files ----
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.h5
+*.pkl
+
+# ---- LaTeX build artifacts ----
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.nav
+*.snm
+*.vrb
+*.run.xml
+*-blx.bib
+# Ignore stray PDFs inside paper/, but keep the final paper PDF
+paper/*.pdf
+!paper/main.pdf
+
+# ---- Secrets ----
+.env
+.env.*
+*.key
+*.pem
+secrets.*
+credentials*.json
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# ---- Always keep placeholders ----
+!.gitkeep
+
+# ---- Office lock files ----
+~$*
+*.pptx

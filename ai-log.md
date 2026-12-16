@@ -1,0 +1,11 @@
+# AI 使用紀錄
+
+> 規則：只能新增紀錄，不修改舊紀錄。每次工作結束新增一筆。
+
+| 日期 | 工具 | 用途 | 我改了什麼 | AI 哪裡出錯 |
+|---|---|---|---|---|
+| 2026-12-15 | Claude（Project） | 讀 hw3.pptx 整理作業要求，建立專案初始架構（CLAUDE.md、README、docs/、paper/ 骨架、.gitignore），並確認 arXiv 模板來源 | 補充背景資訊（工具、GPU、影片不公開、repo 公開），指定協作分工與交接規則 | [待填] |
+| 2026-12-16 | Claude（Project） | 提出候選題目（A/B/C 系列）、解釋題目 A、查證 6 篇文獻摘要、撰寫研究問題草案 | 因沒有 API 排除需商用 LLM 的題目，選定 A | [待填] |
+| 2026-12-16 | Claude（Project） | 指出原題只量現象的弱點，提出 RQ4/RQ5 加深方案；指出 XGBoost 預設為確定性；撰寫 experiment-plan.md v1 | 選擇加深方案、決定 XGBoost 不開子抽樣、確認其餘設計 | [待填] |
+| 2026-12-16 | Claude（Project） | 以 arXiv/Crossref 查證文獻並建立 references.bib；撰寫論文初稿（Intro、Related Work、Method、Limitations），結果以 [MOCK] 佔位 | [待填] | [待填] |
+| 2026-12-16 | Claude（Project） | 補完 experiment-plan v1.1（假設、MVP 界線、推翻條件） | 確認並凍結 v1.1 | 先前在 Jay 確認實驗規格前就更新 handoff.md，且 v1 漏了假設、MVP 界線與推翻條件，經 Jay 追問才補上 |
