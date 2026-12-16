@@ -12,3 +12,6 @@
 | 2026-12-17 | Claude Code | git init 與首次 commit；建立 venv 與 requirements.txt；依 experiment-plan v1.1 實作 MVP 程式（資料選取、訓練、RQ1–RQ3 分析、Fig 1/2）；查證 suite 99 = OpenML-CC18；用 2 個資料集試跑並檢查 XGBoost 確定性與重跑可重現性 | [待填] | 第一次 pip 安裝卡住約 15 分鐘沒有發現，後來中止重裝；Fig 2 的 95% 標籤一開始與中位數線端點重疊，看圖後修正 |
 | 2026-12-17 | Claude（Project） | 檢查 Claude Code 試跑報告，指出 MLP 大量未收斂會威脅論文核心主張；建議平手規則、可區分資料集的分析範圍、移除投影片；更新 experiment-plan v1.2 與 handoff | 全部照推薦確認 | [待填] |
 | 2026-12-17 | Claude Code | 依 v1.2：移除投影片並改寫首次 commit；改程式（max_iter=1000、平手規則、可區分資料集範圍）；實作 RQ4、RQ5；v1.2 試跑（0/60 未收斂）後跑完整 15 個資料集（900 次，209.6 秒）並產生全部表格與圖；補完 README 結果對照表 | [待填] | 搬移試跑資料夾時用錯指令（git mv 對未追蹤檔案無效），第一次分析因找不到檔案失敗；Fig 1 的 ρ 標籤與資料點重疊，看圖後改了兩次位置才乾淨 |
+| 2026-12-17 | Claude（Project） | 從 raw_runs.csv 獨立重算並核對 Claude Code 的結果；對照預先登記的推翻條件；以真實數字填寫論文 Abstract、Experiments、Conclusion | [待填] | [待填] |
+| 2026-12-17 | Claude（Project） | 指出 H2 在常態近似下部分為數學必然，提出探索性分析 E1 並撰寫規格 v1.3 第 13 節 | 決定加入並確認 v1.3 | [待填] |
+| 2026-12-17 | Claude Code | 依 v1.3 實作探索性分析 E1（常態近似 Φ(−\|d\|) 預測翻轉率，30 次與 5 次兩版），產生 Table 5、Fig 3 與 summary 的 exploratory_E1；Fig 1 重疊點加標籤；確認 Table 1–4 未變 | [待填] | Fig 3 第一版圖例蓋到誤差線、原點的點被裁切，Fig 1 標籤離資料點太遠，看圖後修正 |

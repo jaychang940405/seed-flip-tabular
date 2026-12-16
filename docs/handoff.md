@@ -2,6 +2,65 @@
 
 > 開工前先讀 `CLAUDE.md` 與本檔。收工前在最上方新增一筆：完成了什麼、結果在哪個檔案、未解決的問題、下一步由誰做。
 
+## 2026-12-17 01:05 — Claude Code
+
+**完成了什麼**（依上一筆 Project 的 1–3 步）
+1. 依 v1.3 第 13 節實作 E1a、E1b（只做分析，沒有重跑訓練）：`src/seedflip/analysis.py` 的 `normal_approx_table`／`normal_approx_summary`，`plots.py` 的 `fig_normal_approx`
+2. Fig 1：balance-scale 與 splice 兩點重疊，加了一個「balance-scale & splice」標籤和指引線，數據沒有改
+3. 已 commit；Table 1–4 的 csv 重新產生後內容完全相同，`summary.json` 只多了 `exploratory_E1`
+
+**E1 結果（主結果：可區分的 12 個資料集）**
+- E1a，p̂₃₀ = Φ(−|d|)：MAE **0.024**（最大誤差 0.077），Pearson r **0.980**
+- E1b，5 次估計的 p̂₅ 中位數：MAE **0.027**（最大誤差 0.074），Pearson r **0.978**
+- E1b 的 p̂₅ 分位數範圍：10% 分位數介於 0.000–0.140，90% 分位數介於 0.004–0.466；每個資料集 10–90% 區間寬度平均 **0.21**
+- 附錄（全部 15 個）：E1a MAE 0.022、r 0.985；E1b MAE 0.035、r 0.987
+- 解讀提示：常態近似在 30 次的層級很準，但只用 5 次時，單一資料集的 p̂₅ 不確定性很大（區間寬約 0.2）
+
+**結果在哪個檔案**
+- `results/table5_normal_approx.csv`、`results/summary.json`（`exploratory_E1`）、`paper/figures/fig3_normal_approx.pdf`
+- README 對照表已加入 Table 5／Figure 3
+
+**未解決的問題**
+- 「Table 5」這個編號是我依檔名取的，論文裡要不要另外編號由 Project 決定
+- Fig 3 中 x = 0 附近有幾個點重疊（balance-scale、splice、mfeat-morphological 的預測值都接近 0），沒有另外加標籤
+
+**下一步由誰做**
+- Project：用 E1 結果寫論文的 exploratory 小節（須標明 not pre-registered）
+
+## 2026-12-17 00:40 — Project
+
+**完成了什麼**
+- Jay 決定加入探索性分析 E1（翻轉率 ≈ Φ(−|d|)），規格 `docs/experiment-plan.md` **v1.3 第 13 節**已經 Jay 確認
+
+**下一步由誰做**
+- **Claude Code**：
+  1. 依第 13 節實作 E1a、E1b（只做分析，不重跑訓練），輸出 `results/table5_normal_approx.csv`、`paper/figures/fig3_normal_approx.pdf`，並在 `summary.json` 新增 `exploratory_E1`
+  2. Fig 1：balance-scale 與 splice 兩點重疊，加上資料集標籤或微調標籤位置（不改數據）
+  3. commit；回報 E1 的 MAE、Pearson r 與 p̂₅ 分位數範圍
+- Project：用 E1 結果寫論文的 exploratory 小節
+
+## 2026-12-17 00:35 — Project
+
+**完成了什麼**
+- 從 `results/raw_runs.csv` 獨立重算關鍵數字（翻轉率、平手率、d、Spearman、eta²），與 Claude Code 的表格完全一致
+- 對照第 9 節：**沒有任何推翻條件成立**；H1–H5 全部支持（H1 僅以 11.7% 略高於 10% 門檻）
+- Claude Code 提出的未決事項 1–3（RQ5 只用可區分資料集、RQ5 平手算「沒有勝者」、RQ5 抽樣同 RQ3）：Project 同意，維持現狀
+- `paper/main.tex`：Abstract、Experiments（Table 1、Table 2、Fig 1、Fig 2、H1–H5 對照）、Conclusion 填入真實數字；Method 補上 cmc 未收斂、確定性與可重現性檢查；已無 [MOCK]
+
+**結果在哪個檔案**
+- `paper/main.tex`
+
+**未解決的問題**
+- 尚未在 Overleaf 編譯檢查版面（Jay）
+- Fig 1 的 balance-scale 與 splice 兩點重疊（Claude Code 提出）
+- 待 Jay 決定：是否加入探索性分析「翻轉率 ≈ Φ(−|d|)」（非預先登記，需標明）
+- 附錄（全部 15 個資料集版本）尚未寫入論文
+
+**下一步由誰做**
+- Jay：在 Overleaf 編譯並通讀；決定上面的探索性分析
+- Claude Code：Fig 1 重疊的兩點加上資料集標籤或微調位置（不改數據）；等 Jay 指示再設 GitHub remote
+- Project：寫附錄、AI Usage Statement 細節、通讀修稿
+
 ## 2026-12-17 00:50 — Claude Code
 
 **完成了什麼**（依上一筆 Project 的 1–5 步）

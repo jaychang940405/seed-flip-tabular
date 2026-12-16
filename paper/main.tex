@@ -40,7 +40,7 @@
 \maketitle
 
 \begin{abstract}
-Empirical comparisons between gradient-boosted decision trees (GBDTs) and neural networks on tabular data frequently rest on a single train/test split and a single model initialization. We ask how often such a single-seed comparison reaches the opposite conclusion to one obtained from many seeds. Using XGBoost and a multilayer perceptron (MLP) with default hyperparameters on \mock{15} small classification datasets from the OpenML-CC18 suite, we evaluate each model under a grid of 6 data-split seeds and 5 model seeds. We find that a single-seed comparison contradicts the 30-run reference verdict in \mock{X\%} of runs on average, that this flip rate falls sharply as the standardized gap between the two models grows, and that \mock{the data split} accounts for most of the variance in the performance difference. Simulating common evaluation protocols, we show that averaging over \mock{k} runs reduces the rate of wrong verdicts to \mock{Y\%}. We conclude with a concrete recommendation on the number of seeds required for small tabular benchmarks.
+Empirical comparisons between gradient-boosted decision trees (GBDTs) and neural networks on tabular data frequently rest on a single train/test split and a single model initialization. We ask how often such a single-seed comparison reaches the opposite conclusion to one obtained from many seeds. Using XGBoost and a multilayer perceptron (MLP) with default hyperparameters on 15 small classification datasets from the OpenML-CC18 suite, we evaluate each model under a grid of 6 data-split seeds and 5 model seeds. On the 12 datasets where the two models are distinguishable, a single run names the wrong winner in 11.7\% of cases on average, the flip rate falls steeply as the standardized gap between the models grows (Spearman $\rho=-0.94$), and every dataset with a standardized gap below 1 needs at least 5 runs to agree with the 30-run verdict 95\% of the time. The data split, not the model seed, accounts for most of the variance in the performance difference (mean $\eta^2$ of 0.83 versus 0.04). Averaging five runs reduces the wrong-verdict rate from 11.8\% to 3.0\%, while a paired $t$-test over five runs almost never names the wrong winner but is inconclusive in 45\% of cases. These results suggest that small tabular comparisons should vary the data split and use at least five runs, and more when the gap is small.
 \end{abstract}
 
 \keywords{reproducibility \and random seeds \and tabular data \and gradient boosting \and benchmarking}
@@ -84,7 +84,7 @@ We deliberately keep the setting narrow: one model pair, default hyperparameters
 We draw datasets from the OpenML-CC18 benchmark suite~\citep{bischl2021openml} using a deterministic rule: we keep classification tasks with between 500 and 10{,}000 instances and at most 100 features, sort them by OpenML task ID, and take the first 15. \todo{Insert the final list from results/datasets.csv as Table 1.}
 
 \paragraph{Models and preprocessing.}
-We compare XGBoost~\citep{chen2016xgboost} and scikit-learn's \texttt{MLPClassifier}~\citep{pedregosa2011sklearn}, both with default hyperparameters except that the MLP's maximum number of iterations is raised from 200 to 1000. We made this single change after a two-dataset pilot run, in which the MLP failed to converge in 53 of 60 runs; the hypotheses and decision criteria were fixed before the pilot and were not changed. Numerical features are median-imputed and standardized; categorical features are mode-imputed and one-hot encoded. All preprocessing is fit on the training split only, and both models receive identical inputs. With default settings (\texttt{subsample}$=1$, \texttt{colsample\_bytree}$=1$), XGBoost is deterministic given the training data, so its only source of randomness in our design is the data split.
+We compare XGBoost~\citep{chen2016xgboost} and scikit-learn's \texttt{MLPClassifier}~\citep{pedregosa2011sklearn}, both with default hyperparameters except that the MLP's maximum number of iterations is raised from 200 to 1000. We made this single change after a two-dataset pilot run, in which the MLP failed to converge in 53 of 60 runs; the hypotheses and decision criteria were fixed before the pilot and were not changed. In the main experiment the MLP still failed to converge in 28 of 450 runs (27 of 30 on \textit{cmc}, which turned out to be indistinguishable, and 1 of 30 on \textit{mfeat-morphological}). Numerical features are median-imputed and standardized; categorical features are mode-imputed and one-hot encoded. All preprocessing is fit on the training split only, and both models receive identical inputs. With default settings (\texttt{subsample}$=1$, \texttt{colsample\_bytree}$=1$), XGBoost is deterministic given the training data, so its only source of randomness in our design is the data split.
 
 \paragraph{Seed grid.}
 For each dataset we evaluate every combination of a split seed $s \in \{0,\dots,5\}$, which controls a stratified 80/20 train/test split, and a model seed $m \in \{0,\dots,4\}$, which controls model randomness. This yields 30 runs per model and dataset. For each pair $(s,m)$ we compute the paired accuracy difference
@@ -105,33 +105,88 @@ Arranging $D_{s,m}$ as a $6 \times 5$ table, we compute the share of the total s
 We simulate four protocols by resampling from the 30 runs ($B=1000$): (P1) a single run; (P2) the mean of 3 runs; (P3) the mean of 5 runs; and (P4) a paired $t$-test over 5 runs at $\alpha = 0.05$, which may also return \emph{no significant difference}. For each protocol we report the wrong-verdict rate and, for P4, the inconclusive rate.
 
 \paragraph{Reproducibility.}
-All runs use CPU only. The resampling random number generator is seeded with 12345. Every number reported in this paper is produced by the scripts in the accompanying repository from \texttt{results/raw\_runs.csv}. \todo{Add repository URL.}
+All runs use CPU only, with one thread per fit; the full grid of 900 fits took 210 seconds on a laptop CPU (Intel i7-13700H, 18 parallel workers). We verified that XGBoost produces identical predictions for all five model seeds under each split (90 of 90 split cells), and that rerunning with a different number of workers reproduces \texttt{raw\_runs.csv} exactly except for timing. The resampling random number generator is seeded with 12345. Every number reported in this paper is produced by the scripts in the accompanying repository from \texttt{results/raw\_runs.csv}. \todo{Add repository URL.}
 
 %=====================================================================
 \section{Experiments}
 \label{sec:experiments}
 
-\todo{All numbers in this section are placeholders until results/ is populated.}
+All numbers in this section are computed by \texttt{scripts/analyze.py} from \texttt{results/raw\_runs.csv}. Of the 15 datasets, 12 are distinguishable at the 95\% level and 3 (\textit{breast-w}, \textit{kr-vs-kp}, \textit{cmc}) are not. \Cref{tab:datasets} lists the per-dataset results.
+
+\begin{table}[t]
+  \centering
+  \caption{Per-dataset results. $\bar{D}$ is the mean accuracy difference (XGBoost minus MLP) in percentage points; $d$ is the standardized gap; \emph{flip} and \emph{tie} are the fractions of the 30 single runs that contradict or tie with the reference verdict; $k_{95}$ is the smallest number of runs whose mean agrees with the reference verdict in at least 95\% of resamples. Datasets are sorted by $|d|$ within each group.}
+  \label{tab:datasets}
+  \small
+  \begin{tabular}{lrrrrcrrr}
+    \toprule
+    Dataset & $n$ & Classes & $\bar{D}$ (pp) & $d$ & Distinguishable & Flip & Tie & $k_{95}$ \\
+    \midrule
+credit-approval & 690 & 2 & +1.14 & +0.42 & yes & 0.33 & 0.13 & 15 \\
+mfeat-fourier & 2{,}000 & 10 & +1.09 & +0.46 & yes & 0.40 & 0.00 & 10 \\
+diabetes & 768 & 2 & $-$1.84 & $-$0.74 & yes & 0.17 & 0.07 & 5 \\
+credit-g & 1{,}000 & 2 & +2.33 & +0.81 & yes & 0.13 & 0.07 & 5 \\
+tic-tac-toe & 958 & 2 & +0.61 & +0.87 & yes & 0.10 & 0.27 & 5 \\
+mfeat-karhunen & 2{,}000 & 10 & $-$0.95 & $-$0.98 & yes & 0.17 & 0.00 & 5 \\
+spambase & 4{,}601 & 2 & +0.82 & +1.15 & yes & 0.07 & 0.13 & 2 \\
+mfeat-zernike & 2{,}000 & 10 & $-$2.71 & $-$1.84 & yes & 0.03 & 0.00 & 1 \\
+optdigits & 5{,}620 & 10 & $-$0.81 & $-$2.07 & yes & 0.00 & 0.00 & 1 \\
+mfeat-morphological & 2{,}000 & 10 & $-$4.74 & $-$2.76 & yes & 0.00 & 0.00 & 1 \\
+balance-scale & 625 & 3 & $-$11.95 & $-$3.58 & yes & 0.00 & 0.00 & 1 \\
+splice & 3{,}190 & 3 & +1.53 & +3.60 & yes & 0.00 & 0.00 & 1 \\
+    \midrule
+breast-w & 699 & 2 & +0.05 & +0.04 & no & 0.40 & 0.13 & -- \\
+kr-vs-kp & 3{,}196 & 2 & +0.06 & +0.25 & no & 0.30 & 0.23 & -- \\
+cmc & 1{,}473 & 3 & +0.71 & +0.25 & no & 0.40 & 0.03 & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \paragraph{Flip rate (RQ1, RQ2).}
-Across \mock{15} datasets, \mock{N} were indistinguishable at the 95\% level. On the remaining datasets the mean flip rate was \mock{X\%}. \Cref{fig:flip} plots the flip rate against the standardized gap $d$.
+On the 12 distinguishable datasets, a single run contradicts the reference verdict in 11.7\% of cases on average and ties in a further 5.6\%. The flip rate is strongly associated with the standardized gap: the Spearman correlation between $|d|$ and the flip rate is $\rho=-0.94$ (95\% bootstrap CI $[-0.99,-0.78]$, $n=12$; \cref{fig:flip}). All five datasets with $|d|>1.5$ have a flip rate of at most 0.03, whereas the two datasets with $|d|<0.5$ flip in a third or more of single runs. Including the three indistinguishable datasets raises the average flip rate to 16.7\% and leaves the correlation essentially unchanged ($\rho=-0.94$).
 
 \begin{figure}[t]
   \centering
-  % \includegraphics[width=0.6\linewidth]{fig1_flip_vs_effect.pdf}
-  \fbox{\parbox{0.6\linewidth}{\centering\vspace{2em}\mock{Figure: flip rate vs.\ standardized gap}\vspace{2em}}}
-  \caption{Flip rate of single-seed comparisons versus the standardized gap $d$. Each point is one dataset.}
+  \includegraphics[width=0.65\linewidth]{fig1_flip_vs_effect.pdf}
+  \caption{Flip rate of single-run comparisons versus the absolute standardized gap $|d|$. Each point is one dataset; distinguishable and indistinguishable datasets use different markers.}
   \label{fig:flip}
 \end{figure}
 
 \paragraph{Runs needed (RQ3).}
-\mock{Describe agreement-vs-$k$ curve (Figure 2) and the distribution of the minimal $k$.}
+\Cref{fig:agree} shows how agreement with the reference verdict grows with the number of runs $k$. Five datasets reach 95\% agreement with a single run, all with $|d|>1.8$. In contrast, all six distinguishable datasets with $|d|<1$ need at least five runs, and the two with the smallest gaps need 10 (\textit{mfeat-fourier}) and 15 (\textit{credit-approval}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.65\linewidth]{fig2_agreement_vs_k.pdf}
+  \caption{Agreement with the 30-run reference verdict as a function of the number of runs $k$. Thin colored lines are distinguishable datasets, the thick line is their median, grey lines are indistinguishable datasets (not included in the median), and the dashed line marks 95\%.}
+  \label{fig:agree}
+\end{figure}
 
 \paragraph{Sources of variance (RQ4).}
-\mock{Report Table 2: share of variance from split seed, model seed, residual.}
+On average over the 12 distinguishable datasets, the split seed explains 82.5\% of the sum of squares of $D$, the model seed 3.8\%, and the residual 13.7\%; the split share exceeds the model share on all 12 datasets. Because XGBoost is deterministic given the split, the model-seed component of $D$ comes from the MLP alone. Even for MLP accuracy considered on its own, the split seed dominates (72.3\% versus 6.4\%).
 
 \paragraph{Evaluation protocols (RQ5).}
-\mock{Report Table 3: wrong-verdict and inconclusive rates for P1--P4.}
+\Cref{tab:protocols} reports how often each protocol names the wrong winner on the distinguishable datasets. Averaging over more runs steadily lowers the wrong-verdict rate, from 11.8\% for a single run to 3.0\% for five runs. The paired $t$-test over five runs almost never names the wrong winner (0.1\%), but it declines to name any winner in 45.3\% of cases.
+
+\begin{table}[t]
+  \centering
+  \caption{Outcomes of common comparison protocols, averaged over the 12 distinguishable datasets ($B=1000$ resamples each).}
+  \label{tab:protocols}
+  \small
+  \begin{tabular}{llrrr}
+    \toprule
+    Protocol & Runs & Wrong winner & Correct winner & No winner \\
+    \midrule
+    P1: single run & 1 & 11.8\% & 82.8\% & 5.4\% \\
+    P2: mean & 3 & 5.6\% & 93.5\% & 0.9\% \\
+    P3: mean & 5 & 3.0\% & 96.9\% & 0.1\% \\
+    P4: paired $t$-test, $\alpha=0.05$ & 5 & 0.1\% & 54.6\% & 45.3\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Pre-registered hypotheses.}
+All five hypotheses fixed before the main run are supported: the mean flip rate (11.7\%) exceeds the 10\% threshold of H1, though only narrowly; the correlation in H2 is negative with a confidence interval excluding zero; 6 of 6 datasets with $|d|<1$ need $k\geq5$ (H3); the split share exceeds the model share (H4); and the wrong-verdict rate of P1 exceeds that of P3 by 8.7 percentage points (H5). None of the falsification conditions in our experiment plan was met.
 
 %=====================================================================
 \section{Limitations}
@@ -143,7 +198,7 @@ Our conclusions are limited to default hyperparameters; tuning may change both t
 \section{Conclusion}
 \label{sec:conclusion}
 
-\todo{Write after results are available: one-sentence answer to each RQ and the practical recommendation.}
+On small tabular classification datasets, a single-seed comparison between XGBoost and an MLP names the wrong winner in about 12\% of cases when the models are distinguishable, and far more often when they are not. The risk is concentrated in datasets where the standardized gap is below one, which in our sample is half of the distinguishable datasets, and it is driven mainly by the choice of data split rather than by model initialization. In practice, comparisons of this kind should vary the data split, use at least five runs, and use more---10 to 15 in our sample---or treat the verdict as fragile when the standardized gap is below about 0.5.
 
 %=====================================================================
 \section*{AI Usage Statement}
