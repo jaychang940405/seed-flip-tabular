@@ -1,0 +1,3 @@
+task_id,name,abs_d,distinguishable,reference,min_k,reached
+3,kr-vs-kp,0.21677969875649755,False,XGB,,False
+11,balance-scale,2.424415731815344,True,MLP,1.0,True

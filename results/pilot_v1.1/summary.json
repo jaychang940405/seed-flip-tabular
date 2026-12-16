@@ -1,0 +1,39 @@
+{
+  "n_datasets": 2,
+  "n_distinguishable": 1,
+  "mlp_not_converged": "53/60",
+  "main_distinguishable": {
+    "mean_flip_rate": 0.0,
+    "mean_tie_rate": 0.0,
+    "spearman_absd_flip": {
+      "n": 1,
+      "rho": null,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "min_k": [
+      {
+        "name": "balance-scale",
+        "abs_d": 2.424415731815344,
+        "min_k": 1.0
+      }
+    ],
+    "n_min_k_ge5_among_absd_lt1": "0/0",
+    "protocol_wrong_rate": {
+      "P1": 0.0,
+      "P2": 0.0,
+      "P3": 0.0,
+      "P4": 0.0
+    },
+    "P1_minus_P3_wrong_rate": 0.0
+  },
+  "appendix_all": {
+    "mean_flip_rate": 0.15,
+    "spearman_absd_flip": {
+      "n": 2,
+      "rho": null,
+      "ci_low": null,
+      "ci_high": null
+    }
+  }
+}

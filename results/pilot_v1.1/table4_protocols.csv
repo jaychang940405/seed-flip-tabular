@@ -1,0 +1,9 @@
+subset,protocol,k,n_datasets,mean_wrong_rate,mean_correct_rate,mean_no_winner_rate
+distinguishable,P1,1,1,0.0,1.0,0.0
+distinguishable,P2,3,1,0.0,1.0,0.0
+distinguishable,P3,5,1,0.0,1.0,0.0
+distinguishable,P4,5,1,0.0,1.0,0.0
+all,P1,1,2,0.146,0.7165,0.1375
+all,P2,3,2,0.147,0.7975,0.0555
+all,P3,5,2,0.131,0.8400000000000001,0.029
+all,P4,5,2,0.002,0.5085,0.4895
