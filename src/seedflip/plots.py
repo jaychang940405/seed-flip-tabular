@@ -31,15 +31,16 @@ def fig_flip_vs_effect(table1: pd.DataFrame, rho: dict, path) -> None:
                        edgecolors="white", linewidths=1.0, label=f"{label} (n={len(t)})", zorder=3)
     ax.set_xlabel(r"Standardized gap $|d|$")
     ax.set_ylabel("Flip rate (single-seed runs)")
-    ax.set_ylim(bottom=0)
     ax.set_xlim(left=0)
     # rho is computed on distinguishable datasets only (plan v1.2)
     txt = (r"Spearman $\rho$ = " + f"{rho['rho']:.2f} "
-           f"[{rho['ci_low']:.2f}, {rho['ci_high']:.2f}] (distinguishable)"
+           f"[{rho['ci_low']:.2f}, {rho['ci_high']:.2f}]\n(distinguishable datasets)"
            if rho["rho"] is not None and np.isfinite(rho["rho"])
            else r"Spearman $\rho$: n/a (n < 3)")
-    ax.text(0.98, 0.97, txt, transform=ax.transAxes, ha="right", va="top", color=TEXT, fontsize=8)
-    ax.legend(loc="upper right", bbox_to_anchor=(1.0, 0.88), frameon=False)
+    # labels sit mid-right, where large |d| datasets have near-zero flip rates
+    ax.text(0.98, 0.66, txt, transform=ax.transAxes, ha="right", va="top", color=TEXT, fontsize=8)
+    ax.legend(loc="upper right", bbox_to_anchor=(1.0, 0.50), frameon=False)
+    ax.set_ylim(top=max(0.05, table1["flip_rate"].max()) * 1.08)
     fig.savefig(path)
     plt.close(fig)
 
@@ -56,8 +57,8 @@ def fig_agreement_vs_k(curves: pd.DataFrame, threshold: float, path) -> None:
     for _, g in dist.groupby("task_id"):
         ax.plot(g["k"], g["agreement"], color="#a9cbf2", linewidth=1.0, zorder=3)
     ax.axhline(threshold, color=TEXT2, linestyle="--", linewidth=1.0, zorder=1)
-    ax.text(c["k"].min(), threshold + 0.005, f"{threshold:.0%}", ha="left", va="bottom",
-            color=TEXT2, fontsize=8)
+    ax.text(1.01, threshold, f"{threshold:.0%}", ha="left", va="center", color=TEXT2,
+            fontsize=8, transform=ax.get_yaxis_transform())  # just outside the right edge
     if len(dist):
         med = dist.groupby("k")["agreement"].median()
         ax.plot(med.index, med.values, color=BLUE, linewidth=2.0, marker="o", markersize=4,

@@ -1,0 +1,16 @@
+task_id,name,abs_d,distinguishable,reference,min_k,reached
+3,kr-vs-kp,0.24516041063558544,False,XGB,,False
+11,balance-scale,3.575507774087256,True,MLP,1.0,True
+14,mfeat-fourier,0.45949845390334965,True,XGB,10.0,True
+15,breast-w,0.037871143909954434,False,XGB,,False
+16,mfeat-karhunen,0.9768981476511402,True,MLP,5.0,True
+18,mfeat-morphological,2.7625557327523484,True,MLP,1.0,True
+22,mfeat-zernike,1.8355431078559388,True,MLP,1.0,True
+23,cmc,0.24768317745984253,False,XGB,,False
+28,optdigits,2.069546139488234,True,MLP,1.0,True
+29,credit-approval,0.4200738034984362,True,XGB,15.0,True
+31,credit-g,0.8133545498957557,True,XGB,5.0,True
+37,diabetes,0.7443648763559807,True,MLP,5.0,True
+43,spambase,1.1500541911776827,True,XGB,2.0,True
+45,splice,3.6006597033644256,True,XGB,1.0,True
+49,tic-tac-toe,0.8698597686060655,True,XGB,5.0,True

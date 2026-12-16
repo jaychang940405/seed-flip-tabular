@@ -1,0 +1,96 @@
+{
+  "n_datasets": 15,
+  "n_distinguishable": 12,
+  "mlp_not_converged": "28/450",
+  "main_distinguishable": {
+    "mean_flip_rate": 0.11666666666666668,
+    "mean_tie_rate": 0.05555555555555556,
+    "spearman_absd_flip": {
+      "n": 12,
+      "rho": -0.9449231965748868,
+      "ci_low": -0.9946096077759939,
+      "ci_high": -0.7783336686628866,
+      "n_boot_valid": 2000
+    },
+    "min_k": [
+      {
+        "name": "balance-scale",
+        "abs_d": 3.575507774087256,
+        "min_k": 1.0
+      },
+      {
+        "name": "mfeat-fourier",
+        "abs_d": 0.45949845390334965,
+        "min_k": 10.0
+      },
+      {
+        "name": "mfeat-karhunen",
+        "abs_d": 0.9768981476511402,
+        "min_k": 5.0
+      },
+      {
+        "name": "mfeat-morphological",
+        "abs_d": 2.7625557327523484,
+        "min_k": 1.0
+      },
+      {
+        "name": "mfeat-zernike",
+        "abs_d": 1.8355431078559388,
+        "min_k": 1.0
+      },
+      {
+        "name": "optdigits",
+        "abs_d": 2.069546139488234,
+        "min_k": 1.0
+      },
+      {
+        "name": "credit-approval",
+        "abs_d": 0.4200738034984362,
+        "min_k": 15.0
+      },
+      {
+        "name": "credit-g",
+        "abs_d": 0.8133545498957557,
+        "min_k": 5.0
+      },
+      {
+        "name": "diabetes",
+        "abs_d": 0.7443648763559807,
+        "min_k": 5.0
+      },
+      {
+        "name": "spambase",
+        "abs_d": 1.1500541911776827,
+        "min_k": 2.0
+      },
+      {
+        "name": "splice",
+        "abs_d": 3.6006597033644256,
+        "min_k": 1.0
+      },
+      {
+        "name": "tic-tac-toe",
+        "abs_d": 0.8698597686060655,
+        "min_k": 5.0
+      }
+    ],
+    "n_min_k_ge5_among_absd_lt1": "6/6",
+    "protocol_wrong_rate": {
+      "P1": 0.11750000000000001,
+      "P2": 0.05625,
+      "P3": 0.030250000000000003,
+      "P4": 0.0011666666666666668
+    },
+    "P1_minus_P3_wrong_rate": 0.08725000000000001
+  },
+  "appendix_all": {
+    "mean_flip_rate": 0.16666666666666669,
+    "spearman_absd_flip": {
+      "n": 15,
+      "rho": -0.9394530769971554,
+      "ci_low": -0.9861456885473967,
+      "ci_high": -0.7561637424348925,
+      "n_boot_valid": 2000
+    }
+  }
+}

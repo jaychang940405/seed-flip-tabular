@@ -1,0 +1,13 @@
+task_id,split_seed,n_distinct,n_distinct_accuracy,deterministic
+3,0,1,1,True
+3,1,1,1,True
+3,2,1,1,True
+3,3,1,1,True
+3,4,1,1,True
+3,5,1,1,True
+11,0,1,1,True
+11,1,1,1,True
+11,2,1,1,True
+11,3,1,1,True
+11,4,1,1,True
+11,5,1,1,True

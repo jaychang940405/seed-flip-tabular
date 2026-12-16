@@ -1,0 +1,13 @@
+task_id,distinguishable,k,agreement,tie_rate
+3,False,1,0.462,0.243
+3,False,2,0.564,0.155
+3,False,3,0.667,0.084
+3,False,5,0.736,0.029
+3,False,10,0.838,0.001
+3,False,15,0.925,0.0
+11,True,1,1.0,0.0
+11,True,2,1.0,0.0
+11,True,3,1.0,0.0
+11,True,5,1.0,0.0
+11,True,10,1.0,0.0
+11,True,15,1.0,0.0
