@@ -2,6 +2,21 @@
 
 > 開工前先讀 `CLAUDE.md` 與本檔。收工前在最上方新增一筆：完成了什麼、結果在哪個檔案、未解決的問題、下一步由誰做。
 
+## 2026-12-19（push）— Claude Code
+
+**完成了什麼**
+- README 標題改成論文標題
+- Jay 同意後，將 `main` push 到 https://github.com/jaychang940405/seed-flip-tabular （公開）；`main.tex` 作者欄信箱由 Jay 決定保留
+- 已公開，之後不要再改寫 `main` 的歷史
+
+**未解決的問題**
+- `paper/main.tex` 的 AI Usage Statement 還有 1 個 TODO
+- `paper/main.pdf` 需用最新 `main.tex` 重新編譯後再加入 git
+
+**下一步由誰做**
+- Project：補 AI Usage Statement；Jay：重新編譯 PDF
+- Claude Code：PDF 更新後 commit 並 push（需 Jay 指示）
+
 ## 2026-12-19 17:25 — Claude Code
 
 **完成了什麼**

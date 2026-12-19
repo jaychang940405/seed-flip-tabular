@@ -1,4 +1,4 @@
-# [待填：論文標題]
+# How Often Does a Single Seed Flip the Verdict? Seed Sensitivity of GBDT-versus-MLP Comparisons on Small Tabular Datasets
 
 HW3 — AI-assisted mini-thesis（科技輔助研究方法與研究程式開發）。
 
