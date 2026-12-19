@@ -23,3 +23,4 @@
 | 2026-12-19 | Claude Code | 修正平手判定的浮點誤差 bug，重新產生主結果和 R1；用整數精確運算驗證；逐格比對並在 handoff 列出所有改變的數字 | 決定修正平手判定、要求列出所有改變的數字、指示先不要 push | 這次修的是 Claude Code 自己先前寫的 bug（上一筆已記錄原因） |
 | 2026-12-19 | Claude（Project） | 獨立核對 R1 結果；依平手修正更新論文數字並撰寫穩健性小節 | 同意修正 Claude Code 自己發現的平手 bug | Claude Code 先前的程式有浮點平手 bug，使 P2/P3 錯判率略為偏高，由它自己在後續任務中發現 |
 | 2026-12-19 | Claude Code | 核對論文數字與 results/ 一致；Fig 2 圖例移到圖下方；commit 並 push main | 同意 push | [待填] |
+| 2026-12-19 | Claude Code | 檢查重新編譯的 main.pdf（數字、引用、TODO），commit 並 push main | 在 Overleaf 重新編譯 PDF、同意 push | [待填] |

@@ -2,6 +2,19 @@
 
 > 開工前先讀 `CLAUDE.md` 與本檔。收工前在最上方新增一筆：完成了什麼、結果在哪個檔案、未解決的問題、下一步由誰做。
 
+## 2026-12-19（加入 main.pdf）— Claude Code
+
+**完成了什麼**
+- 將 Jay 重新編譯的 `paper/main.pdf`（8 頁）加入 git，依 Jay 指示 push `main`
+- 檢查過 PDF 文字：P2/P3、P1−P3、robustness 小節都是最新數字，沒有未解析的引用
+
+**未解決的問題**
+- PDF 第 7 頁的 AI Usage Statement 仍印出 [TODO]（`main.tex` 第 237 行），繳交前必須補上並重新編譯
+
+**下一步由誰做**
+- Jay／Project：補 AI Usage Statement；Jay：重新編譯 `paper/main.pdf`
+- Claude Code：commit 並 push 最終版（等 Jay 指示）
+
 ## 2026-12-19（論文更新後 push）— Claude Code
 
 **完成了什麼**
