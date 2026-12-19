@@ -2,6 +2,18 @@
 
 > 開工前先讀 `CLAUDE.md` 與本檔。收工前在最上方新增一筆：完成了什麼、結果在哪個檔案、未解決的問題、下一步由誰做。
 
+## 2026-12-19（force push 完成）— Claude Code
+
+**完成了什麼**
+- 經 Jay 同意，用 `--force-with-lease` 把改寫後的 `main` 推到 GitHub（`1226fec`）；遠端 `main` 與其歷史都沒有 `CLAUDE.md`，本機檔案不變
+
+**未解決的問題**
+- GitHub 仍保留改寫前的 commit，知道舊 hash 的人還能開啟舊檔；要徹底清除需由 Jay 聯絡 GitHub Support
+- `docs/ai-reflection.md` 的「我的看法」等欄位待 Jay 撰寫
+
+**下一步由誰做**
+- Jay：完成 AI 反思、錄影片；Claude Code：反思完成後 commit 並 push（等 Jay 指示）
+
 ## 2026-12-19（從 git 移除 CLAUDE.md）— Claude Code
 
 **完成了什麼**
