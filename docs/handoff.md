@@ -2,6 +2,37 @@
 
 > 開工前先讀 `CLAUDE.md` 與本檔。收工前在最上方新增一筆：完成了什麼、結果在哪個檔案、未解決的問題、下一步由誰做。
 
+## 2026-12-19（論文更新後 push）— Claude Code
+
+**完成了什麼**
+- 用 `results/` 核對 `main.tex` 中與平手修正、R1 有關的數字：14/14 項一致
+- Fig 2 圖例移到圖下方，灰線不再穿過文字（數據沒變）
+- 依 Jay 指示 commit 並 push `main`，公開版的論文、程式、結果現在一致
+
+**未解決的問題**
+- `paper/main.tex` 的 AI Usage Statement 還有 1 個 TODO（第 237 行）
+- `paper/main.pdf` 仍是 12/17 的舊版，沒有加入 git；Overleaf 重新編譯時要一併上傳新的 `paper/figures/fig2_agreement_vs_k.pdf`
+- `AGENTS.md` 依 Jay 先前指示不加
+
+**下一步由誰做**
+- Jay：提供 AI Usage Statement 內容、重新編譯並存 `paper/main.pdf`
+- Claude Code：PDF 更新後 commit 並 push（等 Jay 指示）
+
+## 2026-12-19 17:45 — Project
+
+**完成了什麼**
+- 獨立重算 R1（balanced accuracy）：可區分 11 個、平均翻轉率 13.9%，與 Claude Code 一致
+- `paper/main.tex`：依平手修正更新 P2/P3、P1−P3（9.0）、Abstract、附錄數字；Method 註明平手容許誤差 1e-9；新增「Robustness to the metric (not pre-registered)」小節與 Table（tab:robust），註明 mfeat 4 個資料集兩指標相同、只有 7 個提供獨立證據
+- `docs/experiment-plan.md` 變更紀錄補上平手修正
+
+**未解決的問題**
+- AI Usage Statement 的 TODO（待 Jay 提供內容）
+- Fig 2 圖例被灰線穿過（可選，Claude Code）
+
+**下一步由誰做**
+- Jay：Overleaf 重新編譯並存 `main.pdf`；決定何時 push
+- Claude Code：commit `paper/main.tex`、docs、ai-log；（可選）Fig 2 圖例移到圖下方；push 等 Jay 指示
+
 ## 2026-12-19（平手修正）— Claude Code
 
 **完成了什麼**

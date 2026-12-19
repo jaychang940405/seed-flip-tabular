@@ -40,7 +40,7 @@
 \maketitle
 
 \begin{abstract}
-Empirical comparisons between gradient-boosted decision trees (GBDTs) and neural networks on tabular data frequently rest on a single train/test split and a single model initialization. We ask how often such a single-seed comparison reaches the opposite conclusion to one obtained from many seeds. Using XGBoost and a multilayer perceptron (MLP) with default hyperparameters on 15 small classification datasets from the OpenML-CC18 suite, we evaluate each model under a grid of 6 data-split seeds and 5 model seeds. On the 12 datasets where the two models are distinguishable, a single run names the wrong winner in 11.7\% of cases on average, the flip rate falls steeply as the standardized gap between the models grows (Spearman $\rho=-0.94$), and every dataset with a standardized gap below 1 needs at least 5 runs to agree with the 30-run verdict 95\% of the time. The data split, not the model seed, accounts for most of the variance in the performance difference (mean $\eta^2$ of 0.83 versus 0.04). Averaging five runs reduces the wrong-verdict rate from 11.8\% to 3.0\%, while a paired $t$-test over five runs almost never names the wrong winner but is inconclusive in 45\% of cases. An exploratory analysis shows that a normal approximation predicts the flip rate closely. These results suggest that small tabular comparisons should vary the data split and use at least five runs, and more when the gap is small.
+Empirical comparisons between gradient-boosted decision trees (GBDTs) and neural networks on tabular data frequently rest on a single train/test split and a single model initialization. We ask how often such a single-seed comparison reaches the opposite conclusion to one obtained from many seeds. Using XGBoost and a multilayer perceptron (MLP) with default hyperparameters on 15 small classification datasets from the OpenML-CC18 suite, we evaluate each model under a grid of 6 data-split seeds and 5 model seeds. On the 12 datasets where the two models are distinguishable, a single run names the wrong winner in 11.7\% of cases on average, the flip rate falls steeply as the standardized gap between the models grows (Spearman $\rho=-0.94$), and every dataset with a standardized gap below 1 needs at least 5 runs to agree with the 30-run verdict 95\% of the time. The data split, not the model seed, accounts for most of the variance in the performance difference (mean $\eta^2$ of 0.83 versus 0.04). Averaging five runs reduces the wrong-verdict rate from 11.8\% to 2.8\%, while a paired $t$-test over five runs almost never names the wrong winner but is inconclusive in 45\% of cases. An exploratory analysis shows that a normal approximation predicts the flip rate closely. These results suggest that small tabular comparisons should vary the data split and use at least five runs, and more when the gap is small.
 \end{abstract}
 
 \keywords{reproducibility \and random seeds \and tabular data \and gradient boosting \and benchmarking}
@@ -96,7 +96,7 @@ For each dataset we evaluate every combination of a split seed $s \in \{0,\dots,
 The reference verdict for a dataset is $\operatorname{sign}(\bar{D})$, where $\bar{D}$ is the mean of the 30 paired differences. Datasets whose 95\% bootstrap confidence interval for $\bar{D}$ contains zero are labeled \emph{indistinguishable} and reported separately. The flip rate is the fraction of pairs $(s,m)$ for which $\operatorname{sign}(D_{s,m})$ differs from the reference verdict; exact ties are counted separately and reported as a tie rate. Averages of the flip rate across datasets, the analysis of runs needed, and the main correlation analysis use only distinguishable datasets, because the reference verdict of an indistinguishable dataset carries no information; results including all datasets are given in the appendix. We relate the flip rate to the standardized gap $d = \bar{D} / \mathrm{sd}(D)$.
 
 \paragraph{Number of runs needed.}
-For $k \in \{1,2,3,5,10,15\}$ we draw $k$ of the 30 pairs without replacement, take the sign of their mean difference, and repeat $B=1000$ times. A draw whose mean difference is exactly zero counts as disagreement. We report the agreement rate with the reference verdict and, per dataset, the smallest $k$ reaching at least 95\% agreement.
+For $k \in \{1,2,3,5,10,15\}$ we draw $k$ of the 30 pairs without replacement, take the sign of their mean difference, and repeat $B=1000$ times. A draw whose mean difference is zero (within a numerical tolerance of $10^{-9}$, to absorb floating-point error) counts as disagreement. We report the agreement rate with the reference verdict and, per dataset, the smallest $k$ reaching at least 95\% agreement.
 
 \paragraph{Variance decomposition.}
 Arranging $D_{s,m}$ as a $6 \times 5$ table, we compute the share of the total sum of squares attributable to split seeds, model seeds, and the residual. We repeat the decomposition for MLP accuracy alone.
@@ -166,7 +166,7 @@ On the 12 distinguishable datasets, a single run contradicts the reference verdi
 On average over the 12 distinguishable datasets, the split seed explains 82.5\% of the sum of squares of $D$, the model seed 3.8\%, and the residual 13.7\%; the split share exceeds the model share on all 12 datasets. Because XGBoost is deterministic given the split, the model-seed component of $D$ comes from the MLP alone. Even for MLP accuracy considered on its own, the split seed dominates (72.3\% versus 6.4\%).
 
 \paragraph{Evaluation protocols (RQ5).}
-\Cref{tab:protocols} reports how often each protocol names the wrong winner on the distinguishable datasets. Averaging over more runs steadily lowers the wrong-verdict rate, from 11.8\% for a single run to 3.0\% for five runs. The paired $t$-test over five runs almost never names the wrong winner (0.1\%), but it declines to name any winner in 45.3\% of cases. Note that our wrong-verdict rate is not the type~I error studied by \citet{dietterich1998tests}, which concerns declaring a difference when none exists; we do not evaluate P4 on datasets with no true difference, so these results should not be read as an endorsement of the paired $t$-test over random splits.
+\Cref{tab:protocols} reports how often each protocol names the wrong winner on the distinguishable datasets. Averaging over more runs steadily lowers the wrong-verdict rate, from 11.8\% for a single run to 2.8\% for five runs. The paired $t$-test over five runs almost never names the wrong winner (0.1\%), but it declines to name any winner in 45.3\% of cases. Note that our wrong-verdict rate is not the type~I error studied by \citet{dietterich1998tests}, which concerns declaring a difference when none exists; we do not evaluate P4 on datasets with no true difference, so these results should not be read as an endorsement of the paired $t$-test over random splits.
 
 \begin{table}[t]
   \centering
@@ -178,8 +178,8 @@ On average over the 12 distinguishable datasets, the split seed explains 82.5\% 
     Protocol & Runs & Wrong winner & Correct winner & No winner \\
     \midrule
     P1: single run & 1 & 11.8\% & 82.8\% & 5.4\% \\
-    P2: mean & 3 & 5.6\% & 93.5\% & 0.9\% \\
-    P3: mean & 5 & 3.0\% & 96.9\% & 0.1\% \\
+    P2: mean & 3 & 5.2\% & 93.1\% & 1.7\% \\
+    P3: mean & 5 & 2.8\% & 96.6\% & 0.6\% \\
     P4: paired $t$-test, $\alpha=0.05$ & 5 & 0.1\% & 54.6\% & 45.3\% \\
     \bottomrule
   \end{tabular}
@@ -195,8 +195,30 @@ The strong correlation in RQ2 is partly expected on mathematical grounds: if $D$
   \label{fig:normal}
 \end{figure}
 
+\paragraph{Robustness to the metric (not pre-registered).}
+Accuracy can hide class imbalance, so after the main analysis we repeated every analysis with balanced accuracy, using the same runs, seeds, and rules (\cref{tab:robust}). Eleven datasets are distinguishable under balanced accuracy; \textit{diabetes} becomes indistinguishable, and the only change of winner occurs on \textit{breast-w}, which is indistinguishable under both metrics. All five hypotheses keep the same direction and still meet their pre-registered thresholds. This check is weaker than the count of 11 datasets suggests: on the four \textit{mfeat} datasets, whose classes are balanced, the two metrics coincide, so only seven datasets provide independent evidence.
+
+\begin{table}[t]
+  \centering
+  \caption{Robustness check (not pre-registered): main quantities on distinguishable datasets under accuracy and balanced accuracy.}
+  \label{tab:robust}
+  \small
+  \begin{tabular}{lrr}
+    \toprule
+    Quantity & Accuracy & Balanced accuracy \\
+    \midrule
+    Distinguishable datasets & 12 & 11 \\
+    Mean flip rate (H1) & 11.7\% & 13.9\% \\
+    Spearman $\rho(|d|,\text{flip})$ (H2) & $-0.94$ & $-0.94$ \\
+    Datasets with $|d|<1$ needing $k\geq5$ (H3) & 6/6 & 5/5 \\
+    $\eta^2$ split / model (H4) & 0.83 / 0.04 & 0.85 / 0.04 \\
+    Wrong verdict P1 / P3 (H5) & 11.8\% / 2.8\% & 14.0\% / 3.3\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 \paragraph{Pre-registered hypotheses.}
-All five hypotheses fixed before the main run are supported: the mean flip rate (11.7\%) exceeds the 10\% threshold of H1, though only narrowly; the correlation in H2 is negative with a confidence interval excluding zero; 6 of 6 datasets with $|d|<1$ need $k\geq5$ (H3); the split share exceeds the model share (H4); and the wrong-verdict rate of P1 exceeds that of P3 by 8.7 percentage points (H5). None of the falsification conditions in our experiment plan was met.
+All five hypotheses fixed before the main run are supported: the mean flip rate (11.7\%) exceeds the 10\% threshold of H1, though only narrowly; the correlation in H2 is negative with a confidence interval excluding zero; 6 of 6 datasets with $|d|<1$ need $k\geq5$ (H3); the split share exceeds the model share (H4); and the wrong-verdict rate of P1 exceeds that of P3 by 9.0 percentage points (H5). None of the falsification conditions in our experiment plan was met.
 
 %=====================================================================
 \section{Limitations}
@@ -227,7 +249,7 @@ The main text restricts several analyses to the 12 distinguishable datasets. For
   \item \textbf{RQ1/RQ2.} The mean flip rate over all 15 datasets is 16.7\%. The Spearman correlation between $|d|$ and the flip rate is $\rho=-0.94$ (95\% bootstrap CI $[-0.99,-0.76]$, $n=15$).
   \item \textbf{RQ3.} None of the three indistinguishable datasets reaches 95\% agreement for any $k \leq 15$.
   \item \textbf{RQ4.} Over all 15 datasets the split seed explains on average 81.0\% of the sum of squares of $D$, the model seed 3.9\%, and the residual 15.1\%; the split share exceeds the model share on all 15 datasets. For MLP accuracy alone the shares are 72.4\% and 6.0\%.
-  \item \textbf{RQ5.} The wrong-verdict rates are 16.5\% (P1), 11.0\% (P2), 8.6\% (P3), and 0.2\% (P4); P4 is inconclusive in 55.1\% of cases.
+  \item \textbf{RQ5.} The wrong-verdict rates are 16.5\% (P1), 10.4\% (P2), 8.2\% (P3), and 0.2\% (P4); P4 is inconclusive in 55.1\% of cases.
   \item \textbf{Exploratory analysis.} With $d$ from 30 runs, the normal approximation has a mean absolute error of 0.022 ($r=0.98$); with $d$ from 5 runs, the median prediction has a mean absolute error of 0.035 ($r=0.99$).
 \end{itemize}
 
