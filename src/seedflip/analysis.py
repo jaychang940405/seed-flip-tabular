@@ -35,9 +35,9 @@ def bootstrap_mean_ci(x: np.ndarray, n_boot: int, level: float, seed: int) -> tu
 
 
 def _sign(m: np.ndarray, acfg: dict) -> np.ndarray:
-    """Sign of a mean difference; |m| <= tie_tol counts as a tie (0). With tie_tol = 0, a mean
-    that is zero in exact arithmetic can be missed because of floating-point rounding."""
-    return np.where(np.abs(m) <= acfg.get("tie_tol", 0.0), 0, np.sign(m))
+    """Sign of a mean difference; |m| <= tie_tol counts as a tie (0). The tolerance only absorbs
+    floating-point rounding: a mean that is zero in exact arithmetic often comes out as ~1e-18."""
+    return np.where(np.abs(m) <= acfg.get("tie_tol", 1e-9), 0, np.sign(m))
 
 
 def _draw_subsets(rng: np.random.Generator, n_draws: int, n: int, k: int) -> np.ndarray:
