@@ -15,3 +15,5 @@
 | 2026-12-17 | Claude（Project） | 從 raw_runs.csv 獨立重算並核對 Claude Code 的結果；對照預先登記的推翻條件；以真實數字填寫論文 Abstract、Experiments、Conclusion | [待填] | [待填] |
 | 2026-12-17 | Claude（Project） | 指出 H2 在常態近似下部分為數學必然，提出探索性分析 E1 並撰寫規格 v1.3 第 13 節 | 決定加入並確認 v1.3 | [待填] |
 | 2026-12-17 | Claude Code | 依 v1.3 實作探索性分析 E1（常態近似 Φ(−\|d\|) 預測翻轉率，30 次與 5 次兩版），產生 Table 5、Fig 3 與 summary 的 exploratory_E1；Fig 1 重疊點加標籤；確認 Table 1–4 未變 | [待填] | Fig 3 第一版圖例蓋到誤差線、原點的點被裁切，Fig 1 標籤離資料點太遠，看圖後修正 |
+| 2026-12-17 | Claude（Project） | 核對 E1 結果並寫入論文探索性小節、Figure 3 | [待填] | [待填] |
+| 2026-12-19 | Claude Code | 設定 GitHub remote；push 前檢查全部歷史的檔案、大小、金鑰與個人資訊；把全部 commit 的作者 email 改成 noreply 並驗證內容未變 | 要求 push 前先列清單、把作者 email 改成 noreply、不加 AGENTS.md | [待填] |

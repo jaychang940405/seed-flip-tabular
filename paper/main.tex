@@ -28,10 +28,10 @@
 \title{How Often Does a Single Seed Flip the Verdict? \\ Seed Sensitivity of GBDT-versus-MLP Comparisons on Small Tabular Datasets}
 
 \author{
-  [TBD: Author Name] \\
+  Yu-Chieh Chang \\
   Department of Computer Science and Information Engineering \\
   National Central University \\
-  \texttt{[TBD: email]}
+  \texttt{jay20050405@gmail.com}
 }
 
 \renewcommand{\shorttitle}{Seed Sensitivity of GBDT-versus-MLP Comparisons}
@@ -40,7 +40,7 @@
 \maketitle
 
 \begin{abstract}
-Empirical comparisons between gradient-boosted decision trees (GBDTs) and neural networks on tabular data frequently rest on a single train/test split and a single model initialization. We ask how often such a single-seed comparison reaches the opposite conclusion to one obtained from many seeds. Using XGBoost and a multilayer perceptron (MLP) with default hyperparameters on 15 small classification datasets from the OpenML-CC18 suite, we evaluate each model under a grid of 6 data-split seeds and 5 model seeds. On the 12 datasets where the two models are distinguishable, a single run names the wrong winner in 11.7\% of cases on average, the flip rate falls steeply as the standardized gap between the models grows (Spearman $\rho=-0.94$), and every dataset with a standardized gap below 1 needs at least 5 runs to agree with the 30-run verdict 95\% of the time. The data split, not the model seed, accounts for most of the variance in the performance difference (mean $\eta^2$ of 0.83 versus 0.04). Averaging five runs reduces the wrong-verdict rate from 11.8\% to 3.0\%, while a paired $t$-test over five runs almost never names the wrong winner but is inconclusive in 45\% of cases. These results suggest that small tabular comparisons should vary the data split and use at least five runs, and more when the gap is small.
+Empirical comparisons between gradient-boosted decision trees (GBDTs) and neural networks on tabular data frequently rest on a single train/test split and a single model initialization. We ask how often such a single-seed comparison reaches the opposite conclusion to one obtained from many seeds. Using XGBoost and a multilayer perceptron (MLP) with default hyperparameters on 15 small classification datasets from the OpenML-CC18 suite, we evaluate each model under a grid of 6 data-split seeds and 5 model seeds. On the 12 datasets where the two models are distinguishable, a single run names the wrong winner in 11.7\% of cases on average, the flip rate falls steeply as the standardized gap between the models grows (Spearman $\rho=-0.94$), and every dataset with a standardized gap below 1 needs at least 5 runs to agree with the 30-run verdict 95\% of the time. The data split, not the model seed, accounts for most of the variance in the performance difference (mean $\eta^2$ of 0.83 versus 0.04). Averaging five runs reduces the wrong-verdict rate from 11.8\% to 3.0\%, while a paired $t$-test over five runs almost never names the wrong winner but is inconclusive in 45\% of cases. An exploratory analysis shows that a normal approximation predicts the flip rate closely. These results suggest that small tabular comparisons should vary the data split and use at least five runs, and more when the gap is small.
 \end{abstract}
 
 \keywords{reproducibility \and random seeds \and tabular data \and gradient boosting \and benchmarking}
@@ -74,14 +74,14 @@ We deliberately keep the setting narrow: one model pair, default hyperparameters
 \citet{bouthillier2021variance} model the sources of variation in a benchmarking pipeline and show that data sampling, parameter initialization, and hyperparameter choice all markedly affect results; they also study the error rate of detecting improvements on five deep-learning tasks. \citet{picard2021seed} scan up to $10^4$ seeds for computer-vision architectures and show that outlier seeds are easy to find. We bring this line of analysis to small tabular datasets and to the specific GBDT-versus-MLP comparison.
 
 \paragraph{Statistical comparison of classifiers.}
-\citet{dietterich1998tests} analyzes approximate statistical tests for comparing classification algorithms, and \citet{nadeau2003inference} study inference for the generalization error when training and test sets are obtained by resampling. \todo{Verify the specific claims of these two papers before final submission.} Our RQ5 does not propose a new test; it measures how often protocols that practitioners commonly use reach the wrong verdict in our setting.
+\citet{dietterich1998tests} compares five approximate statistical tests for deciding whether one learning algorithm outperforms another and reports that a paired $t$-test over several random train/test splits has a high probability of type~I error, recommending McNemar's test or a $5\times2$ cross-validated $t$-test instead. \citet{nadeau2003inference} argue that common tests ignore the variability due to the choice of training set and propose variance estimates that account for it. Our RQ5 does not propose a new test; it measures how often protocols that practitioners commonly use reach the wrong verdict in our setting.
 
 %=====================================================================
 \section{Method}
 \label{sec:method}
 
 \paragraph{Datasets.}
-We draw datasets from the OpenML-CC18 benchmark suite~\citep{bischl2021openml} using a deterministic rule: we keep classification tasks with between 500 and 10{,}000 instances and at most 100 features, sort them by OpenML task ID, and take the first 15. \todo{Insert the final list from results/datasets.csv as Table 1.}
+We draw datasets from the OpenML-CC18 benchmark suite~\citep{bischl2021openml} using a deterministic rule: we keep classification tasks with between 500 and 10{,}000 instances and at most 100 features, sort them by OpenML task ID, and take the first 15.
 
 \paragraph{Models and preprocessing.}
 We compare XGBoost~\citep{chen2016xgboost} and scikit-learn's \texttt{MLPClassifier}~\citep{pedregosa2011sklearn}, both with default hyperparameters except that the MLP's maximum number of iterations is raised from 200 to 1000. We made this single change after a two-dataset pilot run, in which the MLP failed to converge in 53 of 60 runs; the hypotheses and decision criteria were fixed before the pilot and were not changed. In the main experiment the MLP still failed to converge in 28 of 450 runs (27 of 30 on \textit{cmc}, which turned out to be indistinguishable, and 1 of 30 on \textit{mfeat-morphological}). Numerical features are median-imputed and standardized; categorical features are mode-imputed and one-hot encoded. All preprocessing is fit on the training split only, and both models receive identical inputs. With default settings (\texttt{subsample}$=1$, \texttt{colsample\_bytree}$=1$), XGBoost is deterministic given the training data, so its only source of randomness in our design is the data split.
@@ -105,7 +105,7 @@ Arranging $D_{s,m}$ as a $6 \times 5$ table, we compute the share of the total s
 We simulate four protocols by resampling from the 30 runs ($B=1000$): (P1) a single run; (P2) the mean of 3 runs; (P3) the mean of 5 runs; and (P4) a paired $t$-test over 5 runs at $\alpha = 0.05$, which may also return \emph{no significant difference}. For each protocol we report the wrong-verdict rate and, for P4, the inconclusive rate.
 
 \paragraph{Reproducibility.}
-All runs use CPU only, with one thread per fit; the full grid of 900 fits took 210 seconds on a laptop CPU (Intel i7-13700H, 18 parallel workers). We verified that XGBoost produces identical predictions for all five model seeds under each split (90 of 90 split cells), and that rerunning with a different number of workers reproduces \texttt{raw\_runs.csv} exactly except for timing. The resampling random number generator is seeded with 12345. Every number reported in this paper is produced by the scripts in the accompanying repository from \texttt{results/raw\_runs.csv}. \todo{Add repository URL.}
+All runs use CPU only, with one thread per fit; the full grid of 900 fits took 210 seconds on a laptop CPU (Intel i7-13700H, 18 parallel workers). We verified that XGBoost produces identical predictions for all five model seeds under each split (90 of 90 split cells), and that rerunning with a different number of workers reproduces \texttt{raw\_runs.csv} exactly except for timing. The resampling random number generator is seeded with 12345. Every number reported in this paper is produced by the scripts in the accompanying repository from \texttt{results/raw\_runs.csv}. Code, configuration files, and raw results are available at \url{https://github.com/jaychang940405/seed-flip-tabular}.
 
 %=====================================================================
 \section{Experiments}
@@ -166,7 +166,7 @@ On the 12 distinguishable datasets, a single run contradicts the reference verdi
 On average over the 12 distinguishable datasets, the split seed explains 82.5\% of the sum of squares of $D$, the model seed 3.8\%, and the residual 13.7\%; the split share exceeds the model share on all 12 datasets. Because XGBoost is deterministic given the split, the model-seed component of $D$ comes from the MLP alone. Even for MLP accuracy considered on its own, the split seed dominates (72.3\% versus 6.4\%).
 
 \paragraph{Evaluation protocols (RQ5).}
-\Cref{tab:protocols} reports how often each protocol names the wrong winner on the distinguishable datasets. Averaging over more runs steadily lowers the wrong-verdict rate, from 11.8\% for a single run to 3.0\% for five runs. The paired $t$-test over five runs almost never names the wrong winner (0.1\%), but it declines to name any winner in 45.3\% of cases.
+\Cref{tab:protocols} reports how often each protocol names the wrong winner on the distinguishable datasets. Averaging over more runs steadily lowers the wrong-verdict rate, from 11.8\% for a single run to 3.0\% for five runs. The paired $t$-test over five runs almost never names the wrong winner (0.1\%), but it declines to name any winner in 45.3\% of cases. Note that our wrong-verdict rate is not the type~I error studied by \citet{dietterich1998tests}, which concerns declaring a difference when none exists; we do not evaluate P4 on datasets with no true difference, so these results should not be read as an endorsement of the paired $t$-test over random splits.
 
 \begin{table}[t]
   \centering
@@ -185,6 +185,16 @@ On average over the 12 distinguishable datasets, the split seed explains 82.5\% 
   \end{tabular}
 \end{table}
 
+\paragraph{Exploratory: predicting the flip rate (not pre-registered).}
+The strong correlation in RQ2 is partly expected on mathematical grounds: if $D$ were normally distributed with mean $\bar{D}$ and standard deviation $\mathrm{sd}(D)$, a single run would contradict the reference verdict with probability $\Phi(-|d|)$, where $\Phi$ is the standard normal distribution function. After seeing the main results, we therefore added an exploratory analysis, not part of our pre-registered plan, that tests how well this approximation predicts the observed flip rate. Because the normal approximation has no ties, we compare it with the flip rate plus half the tie rate. Using $d$ estimated from all 30 runs, the prediction is close to the observed rate on the 12 distinguishable datasets (mean absolute error 0.024, Pearson $r=0.98$; \cref{fig:normal}). To mimic a practitioner who has only a few runs, we also estimate $d$ from 5 randomly drawn runs ($B=1000$). The median of these 5-run predictions remains accurate (mean absolute error 0.027, $r=0.98$), but an individual 5-run prediction is noisy: the 10th--90th percentile range spans 0.21 on average. A rough estimate of the flip risk is therefore available from a handful of runs, but on any single dataset it should be read as an order of magnitude rather than a precise value.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.65\linewidth]{fig3_normal_approx.pdf}
+  \caption{Exploratory analysis (not pre-registered): observed flip rate (flip plus half of ties) versus the normal-approximation prediction $\Phi(-|d|)$, with $d$ estimated from all 30 runs or from 5 runs (median and 10th--90th percentile over 1000 resamples). The dashed line is $y=x$.}
+  \label{fig:normal}
+\end{figure}
+
 \paragraph{Pre-registered hypotheses.}
 All five hypotheses fixed before the main run are supported: the mean flip rate (11.7\%) exceeds the 10\% threshold of H1, though only narrowly; the correlation in H2 is negative with a confidence interval excluding zero; 6 of 6 datasets with $|d|<1$ need $k\geq5$ (H3); the split share exceeds the model share (H4); and the wrong-verdict rate of P1 exceeds that of P3 by 8.7 percentage points (H5). None of the falsification conditions in our experiment plan was met.
 
@@ -198,7 +208,7 @@ Our conclusions are limited to default hyperparameters; tuning may change both t
 \section{Conclusion}
 \label{sec:conclusion}
 
-On small tabular classification datasets, a single-seed comparison between XGBoost and an MLP names the wrong winner in about 12\% of cases when the models are distinguishable, and far more often when they are not. The risk is concentrated in datasets where the standardized gap is below one, which in our sample is half of the distinguishable datasets, and it is driven mainly by the choice of data split rather than by model initialization. In practice, comparisons of this kind should vary the data split, use at least five runs, and use more---10 to 15 in our sample---or treat the verdict as fragile when the standardized gap is below about 0.5.
+On small tabular classification datasets, a single-seed comparison between XGBoost and an MLP names the wrong winner in about 12\% of cases when the models are distinguishable, and far more often when they are not. The risk is concentrated in datasets where the standardized gap is below one, which in our sample is half of the distinguishable datasets, and it is driven mainly by the choice of data split rather than by model initialization. In an exploratory analysis, the flip rate closely follows the normal approximation $\Phi(-|d|)$, so a rough estimate of this risk can be obtained from a few runs, although with considerable uncertainty. In practice, comparisons of this kind should vary the data split, use at least five runs, and use more---10 to 15 in our sample---or treat the verdict as fragile when the standardized gap is below about 0.5.
 
 %=====================================================================
 \section*{AI Usage Statement}
@@ -206,5 +216,20 @@ This project used Claude (Anthropic) through Claude Projects for topic scoping, 
 
 \bibliographystyle{unsrtnat}
 \bibliography{references}
+
+\appendix
+\section{Results including indistinguishable datasets}
+\label{app:all}
+
+The main text restricts several analyses to the 12 distinguishable datasets. For completeness, this appendix reports the same quantities over all 15 datasets, computed by the same scripts (\texttt{results/summary.json}, \texttt{results/table2\_min\_k\_all.csv}, \texttt{results/table3\_variance\_summary.csv}, \texttt{results/table4\_protocols.csv}). The reference verdict of an indistinguishable dataset is the sign of a mean difference whose confidence interval contains zero, so ``wrong'' verdicts on these datasets should not be read as errors in a substantive sense.
+
+\begin{itemize}
+  \item \textbf{RQ1/RQ2.} The mean flip rate over all 15 datasets is 16.7\%. The Spearman correlation between $|d|$ and the flip rate is $\rho=-0.94$ (95\% bootstrap CI $[-0.99,-0.76]$, $n=15$).
+  \item \textbf{RQ3.} None of the three indistinguishable datasets reaches 95\% agreement for any $k \leq 15$.
+  \item \textbf{RQ4.} Over all 15 datasets the split seed explains on average 81.0\% of the sum of squares of $D$, the model seed 3.9\%, and the residual 15.1\%; the split share exceeds the model share on all 15 datasets. For MLP accuracy alone the shares are 72.4\% and 6.0\%.
+  \item \textbf{RQ5.} The wrong-verdict rates are 16.5\% (P1), 11.0\% (P2), 8.6\% (P3), and 0.2\% (P4); P4 is inconclusive in 55.1\% of cases.
+  \item \textbf{Exploratory analysis.} With $d$ from 30 runs, the normal approximation has a mean absolute error of 0.022 ($r=0.98$); with $d$ from 5 runs, the median prediction has a mean absolute error of 0.035 ($r=0.99$).
+\end{itemize}
+
 
 \end{document}

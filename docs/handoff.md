@@ -2,6 +2,54 @@
 
 > 開工前先讀 `CLAUDE.md` 與本檔。收工前在最上方新增一筆：完成了什麼、結果在哪個檔案、未解決的問題、下一步由誰做。
 
+## 2026-12-19 17:25 — Claude Code
+
+**完成了什麼**
+- 設定 `origin` = https://github.com/jaychang940405/seed-flip-tabular （遠端目前是空的，**尚未 push**，等 Jay 同意）
+- 依 Jay 指示，把 `main` 全部 commit 的 author／committer email 改成 GitHub noreply（只設本 repo，global 未改）；檔案內容、日期、訊息都沒變
+- 檢查過全部歷史：沒有 data/ 大檔、.venv、pptx、金鑰
+
+**commit hash 對照**（本檔較舊的紀錄仍寫舊 hash，以下表為準）
+
+| 舊 | 新 |
+|---|---|
+| `8a4ffa1`（更早已 amend 成 `5092e8a`） | `e3179ea` |
+| `5092e8a` | `e3179ea` |
+| `3ce8f9c` | `094ce61` |
+| `f6da25b` | `27a35b7` |
+| `8f1395d` | `d75537a` |
+| `e39f626` | `dfc2327` |
+| `d43c031` | `6f0f53b` |
+
+**未解決的問題**
+- `paper/main.tex` 作者欄寫的是 Jay 的個人信箱，push 後會公開；要不要改由 Jay 決定
+- `paper/main.tex` 還有 1 個 TODO：AI Usage Statement（repo 網址已填）
+- `paper/main.pdf` 比 `main.tex` 舊，重新編譯後再加入 git；`AGENTS.md` 依 Jay 指示不加
+- README 標題仍是 [待填]
+
+**下一步由誰做**
+- Jay：決定作者欄信箱，同意後由 Claude Code push `main`
+- Project：填 AI Usage Statement 的 TODO
+
+## 2026-12-17 00:45 — Project
+
+**完成了什麼**
+- 從 `table5_normal_approx.csv` 核對 E1 的 MAE、Pearson r、區間寬度，與 `summary.json` 一致
+- `paper/main.tex`：Experiments 新增「Exploratory: predicting the flip rate (not pre-registered)」小節與 Figure 3；Abstract、Conclusion 各加一句並標明為探索性。論文中不另設 Table 5（數字已在正文）
+
+**結果在哪個檔案**
+- `paper/main.tex`
+
+**未解決的問題**
+- Overleaf 編譯與版面檢查（Jay）
+- 附錄（全部 15 個資料集版本）、AI Usage Statement 細節待寫
+- Fig 3 在 x≈0 附近有點重疊，暫不處理
+
+**下一步由誰做**
+- Jay：Overleaf 編譯、通讀
+- Project：附錄、AI Usage Statement、修稿
+- Claude Code：目前無待辦
+
 ## 2026-12-17 01:05 — Claude Code
 
 **完成了什麼**（依上一筆 Project 的 1–3 步）

@@ -13,5 +13,5 @@
 | 6 | Kapoor & Narayanan (2023) | Leakage and the Reproducibility Crisis in ML-based Science | Patterns [待查證] | https://arxiv.org/abs/2207.07048 | 17 個領域、329 篇論文受資料洩漏影響 | 可重現性的廣泛背景，Introduction 可引用 | 摘要已查證；發表處 [待查證] |
 | 7 | Pedregosa et al. (2011) | Scikit-learn: Machine Learning in Python | JMLR | https://arxiv.org/abs/1201.0490 | sklearn 套件 | MLP 實作來源 | 存在已查證 |
 | 8 | Chen & Guestrin (2016) | XGBoost: A Scalable Tree Boosting System | KDD 2016 | https://doi.org/10.1145/2939672.2939785 | XGBoost 套件 | 模型來源 | 存在已查證 |
-| 9 | Dietterich (1998) | Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms | Neural Computation 10(7) | https://doi.org/10.1162/089976698300017197 | 比較分類器的統計檢定 | RQ5 配對 t 檢定的背景 | 存在已查證（Crossref）；具體主張 [待查證] |
-| 10 | Nadeau & Bengio (2003) | Inference for the Generalization Error | Machine Learning 52(3) | https://doi.org/10.1023/A:1024068626366 | 重抽樣下泛化誤差的推論 | RQ5 背景；可能的校正 t 檢定 | 存在已查證（Crossref）；具體主張 [待查證] |
+| 9 | Dietterich (1998) | Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms | Neural Computation 10(7) | https://doi.org/10.1162/089976698300017197 | 比較 5 種檢定；多次隨機切分的配對 t 檢定 type I error 偏高，建議 McNemar 或 5×2cv（摘要，mlanthology.org） | RQ5 P4 的重要限制：我們量的是錯判勝者，不是 type I error | 摘要已查證 |
+| 10 | Nadeau & Bengio (2003) | Inference for the Generalization Error | Machine Learning 52(3) | https://doi.org/10.1023/A:1024068626366 | 一般檢定忽略訓練集選擇的變異，提出新的變異數估計（依 NIPS 1999 同名論文摘要） | RQ5 背景 | NIPS 1999 版摘要已查證；2003 期刊版內容 [待查證] |
