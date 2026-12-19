@@ -20,3 +20,4 @@
 | 2026-12-19 | Claude Code | README 標題改成論文標題；將 main push 到 GitHub | 決定作者欄信箱保留、指定 README 標題、同意 push | 上一筆 handoff 一開始誤寫 main.tex 還有 2 個 TODO（repo 網址其實已填），commit 後才更正 |
 | 2026-12-19 | Claude（Project） | 勸阻為湊頁數擴充實驗；提出不需重跑的 balanced accuracy 穩健性檢查並撰寫規格 v1.4 第 14 節 | 選擇只加穩健性檢查、確認 v1.4 | [待填] |
 | 2026-12-19 | Claude Code | 依 v1.4 實作 R1（balanced accuracy 穩健性檢查），產生 Table 6 與 robustness_balacc/，獨立重算驗證；發現並量化主結果的平手判定 bug | [待填] | 先前的 RQ3、RQ5 程式用「平均差 == 0」判斷平手，浮點誤差使部分平手漏算，P3 錯判率多算約 0.25 個百分點，已寫進論文草稿才發現 |
+| 2026-12-19 | Claude Code | 修正平手判定的浮點誤差 bug，重新產生主結果和 R1；用整數精確運算驗證；逐格比對並在 handoff 列出所有改變的數字 | 決定修正平手判定、要求列出所有改變的數字、指示先不要 push | 這次修的是 Claude Code 自己先前寫的 bug（上一筆已記錄原因） |
