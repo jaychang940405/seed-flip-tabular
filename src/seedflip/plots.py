@@ -89,7 +89,7 @@ def fig_agreement_vs_k(curves: pd.DataFrame, threshold: float, path) -> None:
     ax.set_xlabel("Number of runs averaged, $k$")
     ax.set_ylabel("Agreement with reference")
     ax.set_ylim(top=1.01)
-    ax.legend(loc="lower right", frameon=False)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, frameon=False, fontsize=7)
     fig.savefig(path)
     plt.close(fig)
 
