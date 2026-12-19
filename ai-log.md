@@ -25,3 +25,4 @@
 | 2026-12-19 | Claude Code | 核對論文數字與 results/ 一致；Fig 2 圖例移到圖下方；commit 並 push main | 同意 push | [待填] |
 | 2026-12-19 | Claude Code | 檢查重新編譯的 main.pdf（數字、引用、TODO），commit 並 push main | 在 Overleaf 重新編譯 PDF、同意 push | [待填] |
 | 2026-12-19 | Claude Code | 比對 PDF 內嵌圖檔與 git 各版本，確認 Fig 2 是舊版並更正 handoff | [待填] | 檢查 Fig 2 版本和 push 寫在同一個指令裡，檢查結果顯示是舊版時已經 push 出去 |
+| 2026-12-19 | Claude Code | 檢查第二次編譯的 main.pdf（內嵌圖檔版本、數字、引用、TODO）並 commit | 重新編譯 PDF、更新 Fig 2 | [待填] |
