@@ -2,6 +2,42 @@
 
 > 開工前先讀 `CLAUDE.md` 與本檔。收工前在最上方新增一筆：完成了什麼、結果在哪個檔案、未解決的問題、下一步由誰做。
 
+## 2026-12-19（從 git 移除 CLAUDE.md）— Claude Code
+
+**完成了什麼**
+- 依 Jay 指示改寫 `main` 的全部 18 個 commit，歷史中不再有 `CLAUDE.md`；其他檔案、作者、日期、訊息都沒變
+- 本機的 `CLAUDE.md` 保留且內容不變，**兩邊開工前仍要讀它**；備份在 repo 上一層的 `CLAUDE.md.hw3-backup`
+- `.gitignore` 加入 `CLAUDE.md`、`AGENTS.md`；README 目錄結構不再列 `CLAUDE.md`
+
+**新舊 hash 對照**（本檔較早紀錄中的 hash 都是舊的）
+
+| 舊 | 新 |
+|---|---|
+| `e3179ea` | `26bbb2b` |
+| `094ce61` | `ecf3fd4` |
+| `27a35b7` | `cf8a7bf` |
+| `d75537a` | `a08e09e` |
+| `dfc2327` | `84f177e` |
+| `6f0f53b` | `93600dc` |
+| `0b8a51d` | `2e14e90` |
+| `768af42` | `b4377f7` |
+| `ae3cf6d` | `513552f` |
+| `4f651e2` | `decfcea` |
+| `31c321a` | `7b4621f` |
+| `b7837ad` | `0420c48` |
+| `c504682` | `fba87dc` |
+| `de7378a` | `457e2d2` |
+| `a35b73b` | `83e4239` |
+| `d9f78b7` | `7ed0e4d` |
+| `f63e934` | `df0e4e4` |
+| `03a4d1f` | `c6326d9` |
+
+**未解決的問題**
+- force push 需 Jay 同意後才執行
+
+**下一步由誰做**
+- Jay：確認後同意 force push；Claude Code：用 `--force-with-lease` 推送並核對遠端
+
 ## 2026-12-19 20:40 — Claude Code
 
 **完成了什麼**

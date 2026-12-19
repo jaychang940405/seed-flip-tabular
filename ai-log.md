@@ -30,3 +30,4 @@
 | 2026-12-19 | Codex | 依 docs/review-codex.md 整理 Introduction、Limitations、Conclusion 改寫稿並附原文對照；沿用 main.tex 現有數字，標明 E1 與 balanced-accuracy robustness 為 not pre-registered | `docs/rewrite-draft.md` | 草稿尚未套用至 paper/main.tex，供 Project 審閱 |
 | 2026-12-19 | Claude（Project） | 核對 Codex 改寫稿數字；將 Introduction、Limitations 改寫與精簡後的 Conclusion 放入論文；更新 AI Usage Statement | 從 Codex 的審稿建議中挑選要套用的項目；同意精簡 Conclusion 並補回 P3 結果 | Codex 改寫的 Conclusion 重複 E1 細節且漏掉 P3 的 2.8% 結果 |
 | 2026-12-19 | Claude Code | 檢查最終版 main.pdf（編譯時間、內嵌圖檔、TODO、數字）並與 3 份文件一起 commit、push | 重新編譯 PDF、同意 push | [待填] |
+| 2026-12-19 | Claude Code | 改寫 main 全部 commit 以移除 CLAUDE.md（保留本機檔案），更新 .gitignore 與 README，驗證其他內容未變 | 決定不公開 CLAUDE.md、要求先備份並在同意後才 force push | [待填] |
