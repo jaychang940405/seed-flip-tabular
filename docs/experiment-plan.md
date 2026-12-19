@@ -1,6 +1,6 @@
-# 實驗規格 v1.3
+# 實驗規格 v1.4
 
-> 狀態：**v1.3 已確認（Jay，2026-12-17 00:37）；v1.2 於 00:17 確認。** 第 2 節假設與第 9 節推翻條件自 v1.1 起凍結、未曾修改；任何變更需 Jay 同意並記錄於第 12 節。
+> 狀態：**v1.4 已確認（Jay，2026-12-19 17:30）；v1.3 已確認（Jay，2026-12-17 00:37）；v1.2 於 00:17 確認。** 第 2 節假設與第 9 節推翻條件自 v1.1 起凍結、未曾修改；任何變更需 Jay 同意並記錄於第 12 節。
 > 由 Project 撰寫，Claude Code 依此實作。**要偏離規格必須先問 Jay。** 標 [待查證] 的項目請 Claude Code 實作時確認，並寫回 `docs/handoff.md`。
 > 已確認的設計決定（2026-12-16，Jay）：sklearn MLP；OpenML-CC18 小資料集；accuracy 為主要指標；兩個模型都用預設超參數；XGBoost 不開子抽樣；加入 RQ4 與 RQ5。
 > 第 2 節的假設和第 9 節的推翻條件，必須在看到完整結果**之前**確認並凍結（預先登記），之後不得依結果修改。
@@ -128,6 +128,7 @@
 |---|---|---|---|
 | v1.1 | 2026-12-16 | 補上假設、MVP 界線、推翻條件；凍結第 2、9 節 | — |
 | v1.2 | 2026-12-17 | MLP max_iter 200 → 1000 | 試跑中 MLP 53/60 次未收斂，比較的會是未訓練完成的模型；此為試跑發現的設計缺陷，非依結果調整假設。論文 Method 須揭露 |
+| v1.4 | 2026-12-19 | 新增第 14 節穩健性檢查 R1（balanced accuracy） | Jay 選擇在截止前加一項不需重跑的穩健性檢查 |
 | v1.3 | 2026-12-17 | 新增第 13 節探索性分析 E1（常態近似預測翻轉率） | 主結果出來後，Project 指出 H2 在常態近似下部分為數學必然；Jay 決定加入並標明非預先登記 |
 | v1.2 | 2026-12-17 | 平手算不一致並回報平手率；RQ1 平均、RQ3、H2 主結果、Fig 2 中位數只用可區分資料集 | 規格原本未定義；不可區分資料集的參考結論無意義，納入會人為支持 H2 |
 
@@ -146,3 +147,23 @@
 - `results/table5_normal_approx.csv`：task_id, name, distinguishable, abs_d, flip_rate, tie_rate, flip_adj, p_hat_30, p_hat5_median, p_hat5_q10, p_hat5_q90
 - `results/summary.json` 新增 `exploratory_E1` 區塊（MAE、Pearson r，主結果與附錄兩版）
 - `paper/figures/fig3_normal_approx.pdf`：x = 預測（p̂_30 與 p̂₅ 中位數，後者加 10–90% 誤差線），y = flip_adj，畫 y = x 參考線；可區分／不可區分用不同標記
+
+## 14. 穩健性檢查 R1：改用 balanced accuracy（v1.4，**非預先登記**）
+> Jay 於 2026-12-19 決定加入。只讀 `results/raw_runs.csv` 的 `balanced_accuracy` 欄，**不重跑訓練**。論文中標明為 robustness check, not pre-registered。
+
+**做法**：把第 6 節的所有定義中的 accuracy 換成 balanced_accuracy，其餘（seed、B、RNG 12345、bootstrap 2000、平手規則、只用可區分資料集）完全不變。「可區分」依 balanced accuracy 的 CI **重新判定**。
+
+**要算的量**（主結果；全部資料集版本另存）
+- 可區分資料集數；平均翻轉率、平均平手率
+- H2：Spearman ρ(|d|, 翻轉率) 與 95% CI
+- H3：|d| < 1 的可區分資料集中需要 k ≥ 5 的比例
+- H4：D 的 eta²（切分、模型、殘差）
+- H5：P1–P4 錯判率與 P4 無結論率
+- 與 accuracy 版的比較：各資料集參考結論是否相同（XGB/MLP 勝者是否改變）、可區分判定是否改變
+
+**輸出**
+- `results/robustness_balacc/`：與主結果同名的 table1–table4 csv 與 `summary.json`
+- `results/table6_robustness.csv`：一列一個量，欄位 quantity, accuracy, balanced_accuracy（論文 Table 用）
+- 不產生新圖；不覆蓋主結果任何檔案
+
+**解讀規則（事先寫定）**：若五個假設在 balanced accuracy 下的方向皆與 accuracy 版相同，論文寫「結論不依賴指標選擇」；若有任何一項方向相反，照實報告並在 Limitations 說明。

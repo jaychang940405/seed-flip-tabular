@@ -2,6 +2,61 @@
 
 > 開工前先讀 `CLAUDE.md` 與本檔。收工前在最上方新增一筆：完成了什麼、結果在哪個檔案、未解決的問題、下一步由誰做。
 
+## 2026-12-19（R1）— Claude Code
+
+**完成了什麼**
+- 依 v1.4 第 14 節完成 R1（balanced accuracy），沒有重跑訓練；主結果的所有檔案都沒變
+- 計算表格的程式移到 `src/seedflip/report.py`，主結果和 R1 共用同一套；新增 `scripts/robustness.py`
+- R1 的翻轉率、平手率、d、ρ、eta² 另寫程式獨立重算，結果一致
+- 已 commit，**尚未 push**
+
+**R1 結果**（可區分資料集；accuracy → balanced accuracy）
+
+| 量 | accuracy | balanced accuracy |
+|---|---|---|
+| 可區分資料集數 | 12/15 | 11/15 |
+| H1 平均翻轉率（平均平手率） | 11.7%（5.6%） | 13.9%（0.6%） |
+| H2 Spearman ρ [95% CI] | −0.94 [−0.99, −0.78] | −0.94 [−0.99, −0.75] |
+| H3 \|d\| < 1 且需要 k ≥ 5 | 6/6 | 5/5 |
+| H4 eta² 切分／模型／殘差 | 0.825／0.038／0.137 | 0.847／0.035／0.117 |
+| H5 錯判率 P1／P2／P3／P4 | 11.75／5.63／3.03／0.12% | 13.97／6.45／3.41／0.08% |
+| H5 P1 − P3 | 8.7 個百分點 | 10.6 個百分點 |
+| P4 無結論率 | 45.3% | 43.5% |
+
+- **勝者改變**：breast-w（XGB → MLP），兩種指標下都是不可區分，不影響主結果
+- **可區分判定改變**：diabetes（可區分 → 不可區分），勝者仍是 MLP
+- 五個假設的方向都與 accuracy 版相同，也都仍達到第 2 節的門檻
+- **解讀時請注意**：4 個 mfeat 資料集各類樣本數相同，balanced accuracy 和 accuracy 完全相等，R1 對它們沒有提供新證據；11 個可區分資料集中只有 7 個是真正的檢驗
+
+**結果在哪個檔案**
+- `results/table6_robustness.csv`（論文用）
+- `results/robustness_balacc/`：table1–4、`summary.json`、`table6_robustness_all.csv`（全部 15 個）、`verdict_comparison.csv`（逐資料集比較）
+
+**未解決的問題：主結果有一個平手判定的 bug（需要 Jay 決定）**
+- 原因：k > 1 時，有些抽樣的平均差應該剛好是 0，但浮點誤差使它變成約 ±1e-18，沒有依規格算成平手。這是 Claude Code 先前程式的錯
+- 修正後會變的主結果：P2 錯判率 5.63% → 5.23%，**P3 3.03% → 2.78%**，**P1 − P3 8.7 → 9.0 個百分點**；一致率曲線在可區分資料集最多差 0.023（中位數曲線不變）
+- 不變：Table 1、Table 2（最小 k）、Table 3、Table 5、P1、P4、H1–H4，所有結論
+- R1 也有同樣影響：P2 6.45% → 6.25%，P3 3.41% → 3.31%，P1 − P3 10.6 → 10.7
+- 論文受影響處：`main.tex` 第 43、169 行的 3.0%（→ 2.8%）、第 199 行的 8.7（→ 9.0），以及引用 P2、P3 的表格
+- 目前兩欄都用舊算法，可以互相比較。修正方法：`configs/experiment.yaml` 的 `tie_tol` 改成 `1.0e-9`，重跑 `analyze.py` 和 `robustness.py`（不需重新訓練）
+
+**下一步由誰做**
+- Jay：決定是否修正平手判定、是否 push
+- Project：寫 robustness 小節；若修正，同步更新上述數字
+
+## 2026-12-19 17:30 — Project
+
+**完成了什麼**
+- Jay 決定加入穩健性檢查 R1（balanced accuracy），規格 `docs/experiment-plan.md` **v1.4 第 14 節**已經 Jay 確認
+- `paper/main.tex` 已填入 repo 網址
+
+**下一步由誰做**
+- **Claude Code**：
+  1. 依第 14 節實作 R1：只讀 `raw_runs.csv` 的 `balanced_accuracy`，**不重跑訓練**，不覆蓋主結果檔案
+  2. 輸出 `results/robustness_balacc/` 與 `results/table6_robustness.csv`；README 對照表加入
+  3. commit（是否 push 先問 Jay）；回報第 14 節列出的所有量，以及勝者或可區分判定有改變的資料集
+- Project：依第 14 節的解讀規則寫論文的 robustness 小節
+
 ## 2026-12-19（push）— Claude Code
 
 **完成了什麼**
