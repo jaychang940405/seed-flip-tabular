@@ -9,6 +9,8 @@
 - 檢查過 PDF 文字：P2/P3、P1−P3、robustness 小節都是最新數字，沒有未解析的引用
 
 **未解決的問題**
+- **PDF 裡的 Fig 2 是舊版（平手修正前）**，push 後才發現：Overleaf 上的 `figures/fig2_agreement_vs_k.pdf` 沒有更新。要先上傳本機的新檔再編譯。Fig 1、Fig 3 是最新版
+- `main.tex` 在這份 PDF 編譯後又改過（加入 `\hypersetup`），也需要重新編譯
 - PDF 第 7 頁的 AI Usage Statement 仍印出 [TODO]（`main.tex` 第 237 行），繳交前必須補上並重新編譯
 
 **下一步由誰做**

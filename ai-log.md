@@ -24,3 +24,4 @@
 | 2026-12-19 | Claude（Project） | 獨立核對 R1 結果；依平手修正更新論文數字並撰寫穩健性小節 | 同意修正 Claude Code 自己發現的平手 bug | Claude Code 先前的程式有浮點平手 bug，使 P2/P3 錯判率略為偏高，由它自己在後續任務中發現 |
 | 2026-12-19 | Claude Code | 核對論文數字與 results/ 一致；Fig 2 圖例移到圖下方；commit 並 push main | 同意 push | [待填] |
 | 2026-12-19 | Claude Code | 檢查重新編譯的 main.pdf（數字、引用、TODO），commit 並 push main | 在 Overleaf 重新編譯 PDF、同意 push | [待填] |
+| 2026-12-19 | Claude Code | 比對 PDF 內嵌圖檔與 git 各版本，確認 Fig 2 是舊版並更正 handoff | [待填] | 檢查 Fig 2 版本和 push 寫在同一個指令裡，檢查結果顯示是舊版時已經 push 出去 |
