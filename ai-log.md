@@ -26,3 +26,7 @@
 | 2026-12-19 | Claude Code | 檢查重新編譯的 main.pdf（數字、引用、TODO），commit 並 push main | 在 Overleaf 重新編譯 PDF、同意 push | [待填] |
 | 2026-12-19 | Claude Code | 比對 PDF 內嵌圖檔與 git 各版本，確認 Fig 2 是舊版並更正 handoff | [待填] | 檢查 Fig 2 版本和 push 寫在同一個指令裡，檢查結果顯示是舊版時已經 push 出去 |
 | 2026-12-19 | Claude Code | 檢查第二次編譯的 main.pdf（內嵌圖檔版本、數字、引用、TODO）並 commit | 重新編譯 PDF、更新 Fig 2 | [待填] |
+| 2026-12-19 | Codex | 以審稿人角度檢視 Introduction、Limitations、Conclusion，整理 10 條依重要性排序的修改建議；未要求新增實驗或數字 | `docs/review-codex.md` | 未改寫論文內容 |
+| 2026-12-19 | Codex | 依 docs/review-codex.md 整理 Introduction、Limitations、Conclusion 改寫稿並附原文對照；沿用 main.tex 現有數字，標明 E1 與 balanced-accuracy robustness 為 not pre-registered | `docs/rewrite-draft.md` | 草稿尚未套用至 paper/main.tex，供 Project 審閱 |
+| 2026-12-19 | Claude（Project） | 核對 Codex 改寫稿數字；將 Introduction、Limitations 改寫與精簡後的 Conclusion 放入論文；更新 AI Usage Statement | 從 Codex 的審稿建議中挑選要套用的項目；同意精簡 Conclusion 並補回 P3 結果 | Codex 改寫的 Conclusion 重複 E1 細節且漏掉 P3 的 2.8% 結果 |
+| 2026-12-19 | Claude Code | 檢查最終版 main.pdf（編譯時間、內嵌圖檔、TODO、數字）並與 3 份文件一起 commit、push | 重新編譯 PDF、同意 push | [待填] |

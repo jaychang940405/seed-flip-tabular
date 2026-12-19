@@ -2,6 +2,31 @@
 
 > 開工前先讀 `CLAUDE.md` 與本檔。收工前在最上方新增一筆：完成了什麼、結果在哪個檔案、未解決的問題、下一步由誰做。
 
+## 2026-12-19 20:40 — Claude Code
+
+**完成了什麼**
+- 檢查 20:33 編譯的 `paper/main.pdf`（8 頁），全部通過：由最新 `main.tex` 編譯、Fig 1–3 都是最新版、沒有 TODO 或佔位文字、沒有未解析的引用、數字與 `results/` 一致（含改寫後新增的 28/450 未收斂與 10–15 次）
+- 依 Jay 指示 commit 並 push：`main.tex`、`main.pdf`、`docs/ai-reflection.md`、`docs/review-codex.md`、`docs/rewrite-draft.md`
+
+**未解決的問題**
+- `docs/ai-reflection.md` 的「我的看法」、第 4 節的「改寫論文段落：[待填]」、第 5 節待 Jay 撰寫；第 1 節的工具還沒列 Codex（論文的 AI Usage Statement 已列）
+- `docs/video-script.md` 不在上一筆的 commit 清單內，沒有加入 git；其中「兩個模型都用預設超參數」不精確，MLP 的 `max_iter` 是 1000
+
+**下一步由誰做**
+- Jay：完成 AI 反思、錄影片；決定 `video-script.md` 是否公開
+- Claude Code：反思完成後 commit 並 push（等 Jay 指示）
+
+## 2026-12-19 20:35 — Project
+
+**完成了什麼**
+- 將 Codex 的改寫（`docs/rewrite-draft.md`，Jay 從 `docs/review-codex.md` 挑選套用的建議）放入 `paper/main.tex`：Introduction、Limitations 採用改寫稿；Conclusion 依 Jay 同意精簡（E1 數字縮為一句、補回 P3 2.8%）
+- AI Usage Statement：Tools 加入 Codex；寫明 Jay 挑選 Codex 建議；最後一個 TODO 已移除
+- 已核對改寫稿所有數字與正文一致
+
+**下一步由誰做**
+- Jay：Overleaf 重新上傳 `main.tex`、編譯，存 `paper/main.pdf`；填 `docs/ai-reflection.md` 的「我的看法」
+- Claude Code：PDF 更新後檢查並 commit；`docs/review-codex.md`、`docs/rewrite-draft.md`、`docs/ai-reflection.md` 一併 commit；push 等 Jay 指示
+
 ## 2026-12-19（第二次檢查 main.pdf）— Claude Code
 
 **完成了什麼**
