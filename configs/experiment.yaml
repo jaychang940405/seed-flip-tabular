@@ -22,6 +22,8 @@ models:
     max_iter: 1000           # v1.2: raised from the default 200 after the pilot (53/60 not converged)
 
 analysis:
+  tie_tol: 0                 # |mean D| <= tie_tol is a tie; 0 misses some exact ties for k > 1
+                             # (float rounding). 1.0e-9 fixes this; see docs/handoff.md 2026-12-19
   rng_seed: 12345            # numpy default_rng seed for all resampling
   n_bootstrap: 2000          # bootstrap resamples for CIs
   n_resample: 1000           # B, resamples for agreement / protocol analyses

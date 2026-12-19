@@ -1,0 +1,12 @@
+task_id,name,abs_d,distinguishable,reference,min_k,reached
+11,balance-scale,7.296877290105137,True,MLP,1.0,True
+14,mfeat-fourier,0.4594984539033454,True,XGB,10.0,True
+16,mfeat-karhunen,0.9768981476511384,True,MLP,5.0,True
+18,mfeat-morphological,2.7625557327523507,True,MLP,1.0,True
+22,mfeat-zernike,1.8355431078559425,True,MLP,1.0,True
+28,optdigits,2.0796869467962873,True,MLP,1.0,True
+29,credit-approval,0.5594264278130691,True,XGB,10.0,True
+31,credit-g,0.43558065918730854,True,XGB,10.0,True
+43,spambase,1.1466486251667045,True,XGB,2.0,True
+45,splice,3.7400752852301538,True,XGB,1.0,True
+49,tic-tac-toe,0.8929193996148701,True,XGB,5.0,True

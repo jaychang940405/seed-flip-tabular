@@ -18,10 +18,10 @@ from scipy.stats import spearmanr, ttest_1samp
 SIGN = {"XGB": 1, "MLP": -1, "tie": 0}
 
 
-def paired_differences(raw: pd.DataFrame) -> pd.DataFrame:
-    """D = acc_XGB - acc_MLP for every (task, split seed, model seed)."""
+def paired_differences(raw: pd.DataFrame, metric: str = "accuracy") -> pd.DataFrame:
+    """D = metric_XGB - metric_MLP for every (task, split seed, model seed)."""
     keys = ["task_id", "split_seed", "model_seed"]
-    acc = raw.pivot_table(index=keys, columns="model", values="accuracy").reset_index()
+    acc = raw.pivot_table(index=keys, columns="model", values=metric).reset_index()
     acc["D"] = acc["xgboost"] - acc["mlp"]
     return acc.sort_values(keys).reset_index(drop=True)
 
@@ -32,6 +32,12 @@ def bootstrap_mean_ci(x: np.ndarray, n_boot: int, level: float, seed: int) -> tu
     means = x[idx].mean(axis=1)
     a = (1 - level) / 2
     return float(np.quantile(means, a)), float(np.quantile(means, 1 - a))
+
+
+def _sign(m: np.ndarray, acfg: dict) -> np.ndarray:
+    """Sign of a mean difference; |m| <= tie_tol counts as a tie (0). With tie_tol = 0, a mean
+    that is zero in exact arithmetic can be missed because of floating-point rounding."""
+    return np.where(np.abs(m) <= acfg.get("tie_tol", 0.0), 0, np.sign(m))
 
 
 def _draw_subsets(rng: np.random.Generator, n_draws: int, n: int, k: int) -> np.ndarray:
@@ -99,7 +105,7 @@ def agreement_curves(D: pd.DataFrame, table1: pd.DataFrame, acfg: dict) -> pd.Da
         ref = SIGN[t1.loc[tid, "reference"]]
         rng = np.random.default_rng(acfg["rng_seed"])
         for k in acfg["ks"]:
-            s = np.sign(x[_draw_subsets(rng, acfg["n_resample"], len(x), k)].mean(axis=1))
+            s = _sign(x[_draw_subsets(rng, acfg["n_resample"], len(x), k)].mean(axis=1), acfg)
             out.append({"task_id": tid, "distinguishable": bool(t1.loc[tid, "distinguishable"]),
                         "k": k,
                         "agreement": float(np.mean(s == ref)) if ref != 0 else np.nan,
@@ -182,7 +188,7 @@ def protocol_table(D: pd.DataFrame, table1: pd.DataFrame, acfg: dict) -> pd.Data
             rng = np.random.default_rng(acfg["rng_seed"])
             samples = x[_draw_subsets(rng, acfg["n_resample"], len(x), k)]
             verdict = (_ttest_verdicts(samples, acfg["ttest_alpha"]) if proto == "P4"
-                       else np.sign(samples.mean(axis=1)))
+                       else _sign(samples.mean(axis=1), acfg))
             rows.append({"task_id": tid, "name": t1.loc[tid, "name"],
                          "distinguishable": bool(t1.loc[tid, "distinguishable"]),
                          "protocol": proto, "k": k,

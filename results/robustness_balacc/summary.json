@@ -1,0 +1,103 @@
+{
+  "note": "Robustness check R1, not pre-registered (experiment-plan v1.4 section 14).",
+  "metric": "balanced_accuracy",
+  "n_datasets": 15,
+  "n_distinguishable": 11,
+  "mlp_not_converged": "28/450",
+  "main_distinguishable": {
+    "mean_flip_rate": 0.1393939393939394,
+    "mean_tie_rate": 0.006060606060606061,
+    "spearman_absd_flip": {
+      "n": 11,
+      "rho": -0.9394746048180175,
+      "ci_low": -0.9899592047611445,
+      "ci_high": -0.7512898509139933,
+      "n_boot_valid": 2000
+    },
+    "min_k": [
+      {
+        "name": "balance-scale",
+        "abs_d": 7.296877290105137,
+        "min_k": 1.0
+      },
+      {
+        "name": "mfeat-fourier",
+        "abs_d": 0.4594984539033454,
+        "min_k": 10.0
+      },
+      {
+        "name": "mfeat-karhunen",
+        "abs_d": 0.9768981476511384,
+        "min_k": 5.0
+      },
+      {
+        "name": "mfeat-morphological",
+        "abs_d": 2.7625557327523507,
+        "min_k": 1.0
+      },
+      {
+        "name": "mfeat-zernike",
+        "abs_d": 1.8355431078559425,
+        "min_k": 1.0
+      },
+      {
+        "name": "optdigits",
+        "abs_d": 2.0796869467962873,
+        "min_k": 1.0
+      },
+      {
+        "name": "credit-approval",
+        "abs_d": 0.5594264278130691,
+        "min_k": 10.0
+      },
+      {
+        "name": "credit-g",
+        "abs_d": 0.43558065918730854,
+        "min_k": 10.0
+      },
+      {
+        "name": "spambase",
+        "abs_d": 1.1466486251667045,
+        "min_k": 2.0
+      },
+      {
+        "name": "splice",
+        "abs_d": 3.7400752852301538,
+        "min_k": 1.0
+      },
+      {
+        "name": "tic-tac-toe",
+        "abs_d": 0.8929193996148701,
+        "min_k": 5.0
+      }
+    ],
+    "n_min_k_ge5_among_absd_lt1": "5/5",
+    "protocol_wrong_rate": {
+      "P1": 0.13972727272727273,
+      "P2": 0.06454545454545456,
+      "P3": 0.03409090909090909,
+      "P4": 0.0008181818181818183
+    },
+    "P1_minus_P3_wrong_rate": 0.10563636363636364
+  },
+  "appendix_all": {
+    "mean_flip_rate": 0.21555555555555556,
+    "spearman_absd_flip": {
+      "n": 15,
+      "rho": -0.9584854724184699,
+      "ci_low": -0.9936513032849824,
+      "ci_high": -0.8280643529043364,
+      "n_boot_valid": 2000
+    }
+  },
+  "vs_accuracy": {
+    "n_same_winner": 14,
+    "winner_changed": [
+      "breast-w"
+    ],
+    "n_same_distinguishable": 14,
+    "distinguishable_changed": [
+      "diabetes"
+    ]
+  }
+}

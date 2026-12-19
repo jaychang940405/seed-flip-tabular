@@ -49,6 +49,8 @@ python -m venv .venv
 .venv/Scripts/python scripts/run_experiments.py
 # 2. 分析：只讀 raw_runs.csv → results/table*.csv, paper/figures/fig*.pdf
 .venv/Scripts/python scripts/analyze.py
+# 3. 穩健性檢查 R1（balanced accuracy，需先跑完第 2 步）→ results/table6_robustness.csv, results/robustness_balacc/
+.venv/Scripts/python scripts/robustness.py
 ```
 
 試跑（2 個資料集，約 1 分鐘；`results/pilot_v1.2/` 是目前設定的試跑，`results/pilot_v1.1/` 是 MLP `max_iter=200` 的舊試跑，論文 Method 引用其未收斂次數）：
@@ -75,6 +77,7 @@ python -m venv .venv
 | Table 4：流程錯判率（RQ5） | `scripts/analyze.py` | `results/table4_protocols.csv`、`table4_protocols_by_dataset.csv` |
 | Table 5、Figure 3：常態近似 Φ(−\|d\|) 預測翻轉率（E1，探索性、非預先登記） | `scripts/analyze.py` | `results/table5_normal_approx.csv`、`paper/figures/fig3_normal_approx.pdf` |
 | 文中的彙總數字（平均翻轉率、Spearman ρ 等） | `scripts/analyze.py` | `results/summary.json` |（E1 在 `exploratory_E1` 區塊）
+| Table 6：改用 balanced accuracy 的穩健性檢查（R1，非預先登記） | `scripts/robustness.py` | `results/table6_robustness.csv`；各表、全部資料集版本與勝者比較在 `results/robustness_balacc/` |
 | XGBoost 確定性檢查 | `scripts/run_experiments.py` | `results/xgb_determinism.csv` |
 | 原始執行紀錄、環境 | `scripts/run_experiments.py` | `results/raw_runs.csv`、`results/env.txt` |
 
