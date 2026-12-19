@@ -57,6 +57,7 @@ credentials*.json
 Thumbs.db
 desktop.ini
 .vscode/
+.history/
 .idea/
 
 # ---- Always keep placeholders ----
@@ -67,5 +68,4 @@ desktop.ini
 *.pptx
 
 # ---- Local AI instruction files (not published) ----
-CLAUDE.md
 AGENTS.md

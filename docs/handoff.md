@@ -2,6 +2,22 @@
 
 > 開工前先讀 `CLAUDE.md` 與本檔。收工前在最上方新增一筆：完成了什麼、結果在哪個檔案、未解決的問題、下一步由誰做。
 
+## 2026-12-20（反思定稿、CLAUDE.md 加回 repo）— Claude Code
+
+**完成了什麼**
+- commit Project 完成的 `docs/ai-reflection.md` 定稿與 `ai-log.md` 補填
+- `CLAUDE.md` 已移除個人背景（Jay 同意），用一般 commit 加回 repo；README 目錄結構補回，歷史沒有再改寫
+- `.gitignore`：移除 `CLAUDE.md`、加入 `.history/`（VS Code Local History 的草稿），`AGENTS.md` 仍忽略
+- 檢查過 `CLAUDE.md`、反思、`ai-log.md`：沒有系級、GPU 型號等個人背景，也沒有 email、金鑰
+- `ai-log.md` 的例外修改範圍：填 24 格 [待填]，另改寫 5 格原有內容（Jay 同意保留）；之後仍只能新增
+
+**未解決的問題**
+- GitHub 仍保留改寫歷史前的舊 commit，含個人背景的舊版 `CLAUDE.md` 用舊網址可能還打得開；要徹底清除需由 Jay 聯絡 GitHub Support
+- `docs/video-script.md` 沒有加入 git；其中「兩個模型都用預設超參數」不精確，MLP 的 `max_iter` 是 1000
+
+**下一步由誰做**
+- Jay：錄影片並繳交（12/20 23:59 截止，註明不同意公開分享）
+
 ## 2026-12-19（force push 完成）— Claude Code
 
 **完成了什麼**

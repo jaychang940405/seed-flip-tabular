@@ -8,6 +8,7 @@ HW3 — AI-assisted mini-thesis（科技輔助研究方法與研究程式開發�
 
 ```
 .
+├── CLAUDE.md            # 專案規則與協作分工
 ├── README.md
 ├── ai-log.md            # AI 使用紀錄
 ├── docs/                # 選題、文獻、實驗規格、交接
