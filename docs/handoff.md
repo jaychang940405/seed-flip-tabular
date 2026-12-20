@@ -2,6 +2,43 @@
 
 > 開工前先讀 `CLAUDE.md` 與本檔。收工前在最上方新增一筆：完成了什麼、結果在哪個檔案、未解決的問題、下一步由誰做。
 
+## 2026-12-20（agent skills 安裝與本機測試）— Claude Code
+
+**完成了什麼**
+- 三個 skill 從 `docs/skills-draft/` 搬到 `.claude/skills/`（內容未改，雜湊比對一致），草稿資料夾已刪除；`.gitignore` 沒有擋到
+- 在 Jay 的筆電（Windows、`.venv`）測試：
+  - `audit.py`：40/40 OK，0 problem
+  - `verify_reproduction.py`：22 個資料檔全部一致、3 張圖重新產生，0 problem（約 30 秒）
+  - `check_citations.py`：離線 0 problem
+  - `check_citations.py --online`：8 個 arXiv 標題全部相符；3 個 DOI 中 2 個回 403（`chen2016xgboost`、`dietterich1998tests`），結束代碼 1
+- 403 是誤報：doi.org 登記系統有這兩個 DOI，Crossref 的標題與作者也正確，是 ACM 與 MIT Press 網站拒絕自動連線
+- README 新增「Agent skills」一節與目錄結構，並註明上述限制
+
+**未解決的問題**
+- `--online` 的 403 誤報尚未修，腳本維持 Project 原稿。建議改查 `https://doi.org/api/handles/<DOI>`，不受出版社網站影響，等 Jay 決定
+- `reproduce-results/SKILL.md` 寫約 10 秒，本機實測約 30 秒
+
+**下一步由誰做**
+- Jay：看過 commit 後同意 push；決定是否修 403 誤報、論文與反思是否提到 skills
+
+## 2026-12-20 17:40 — Project
+
+**完成了什麼**
+- 依 Jay 指示做加分項 agent skills，共 3 個，草稿放在 `docs/skills-draft/`（遠端工具不允許寫入 `.claude/`）：
+  - `audit-paper-numbers`：`audit.py` + `claims.json`（40 個論文數字對應 `results/` 的來源），另掃 [MOCK]/TODO/??/[待查證]
+  - `reproduce-results`：`verify_reproduction.py` 在暫存資料夾重跑 `analyze.py`、`robustness.py`，逐格比對 `results/` 的 22 個 CSV/JSON（rtol 1e-9），不寫入 `results/`
+  - `check-citations`：`check_citations.py` 比對 `\cite` 與 `references.bib`；`--online` 檢查 DOI 與 arXiv 標題
+- 已在 Linux（Python 3.11、requirements.txt 的版本）測過：audit 40/40 OK、0 placeholder；reproduction 22 個檔案全部一致（Windows 產生的結果在 Linux 完全重現）；citations 離線 0 問題。故意改錯一個數字與加 [MOCK] 時 audit 會報錯（反向測試通過）
+- `--online` 在我的環境連不到 doi.org/arxiv.org，**尚未測過**
+
+**下一步由誰做**
+- Claude Code：
+  1. 把 `docs/skills-draft/` 底下三個資料夾整個搬到 `.claude/skills/`（腳本用相對路徑找 repo 根目錄，必須放在 `.claude/skills/<name>/` 才對），然後刪除 `docs/skills-draft/`
+  2. 在 Jay 的筆電用 `.venv` 跑三個腳本（含 `check_citations.py --online`），回報結果；有失敗先回報，不要改 `results/` 或論文
+  3. README 新增「Agent skills」一節：三個 skill 的用途與指令；目錄結構補上 `.claude/skills/`
+  4. 確認 `.gitignore` 沒有擋到 `.claude/`，commit 並一般 push（等 Jay 同意）
+- Jay：論文 AI Usage Statement 與反思是否要提到 skills，由 Jay 決定
+
 ## 2026-12-20（反思定稿、CLAUDE.md 加回 repo）— Claude Code
 
 **完成了什麼**

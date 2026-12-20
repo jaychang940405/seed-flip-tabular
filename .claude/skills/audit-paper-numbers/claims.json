@@ -1,0 +1,385 @@
+[
+ {
+  "id": "H1_flip_main",
+  "file": "results/summary.json",
+  "path": "main_distinguishable.mean_flip_rate",
+  "format": "pct1",
+  "anchor": "a single run contradicts"
+ },
+ {
+  "id": "tie_main",
+  "file": "results/summary.json",
+  "path": "main_distinguishable.mean_tie_rate",
+  "format": "pct1",
+  "anchor": "ties in a further"
+ },
+ {
+  "id": "H2_rho_main",
+  "file": "results/summary.json",
+  "path": "main_distinguishable.spearman_absd_flip.rho",
+  "format": "dec2",
+  "anchor": "Spearman"
+ },
+ {
+  "id": "H2_ci_low_main",
+  "file": "results/summary.json",
+  "path": "main_distinguishable.spearman_absd_flip.ci_low",
+  "format": "dec2",
+  "anchor": "Spearman"
+ },
+ {
+  "id": "H2_ci_high_main",
+  "file": "results/summary.json",
+  "path": "main_distinguishable.spearman_absd_flip.ci_high",
+  "format": "dec2",
+  "anchor": "Spearman"
+ },
+ {
+  "id": "mlp_not_converged",
+  "file": "results/summary.json",
+  "path": "mlp_not_converged",
+  "format": "frac_of",
+  "anchor": "failed to converge"
+ },
+ {
+  "id": "T2_P1_wrong",
+  "file": "results/table4_protocols.csv",
+  "where": {
+   "subset": "distinguishable",
+   "protocol": "P1"
+  },
+  "column": "mean_wrong_rate",
+  "format": "pct1",
+  "anchor": "P1: single run"
+ },
+ {
+  "id": "T2_P1_correct",
+  "file": "results/table4_protocols.csv",
+  "where": {
+   "subset": "distinguishable",
+   "protocol": "P1"
+  },
+  "column": "mean_correct_rate",
+  "format": "pct1",
+  "anchor": "P1: single run"
+ },
+ {
+  "id": "T2_P1_no",
+  "file": "results/table4_protocols.csv",
+  "where": {
+   "subset": "distinguishable",
+   "protocol": "P1"
+  },
+  "column": "mean_no_winner_rate",
+  "format": "pct1",
+  "anchor": "P1: single run"
+ },
+ {
+  "id": "T2_P2_wrong",
+  "file": "results/table4_protocols.csv",
+  "where": {
+   "subset": "distinguishable",
+   "protocol": "P2"
+  },
+  "column": "mean_wrong_rate",
+  "format": "pct1",
+  "anchor": "P2: mean"
+ },
+ {
+  "id": "T2_P2_correct",
+  "file": "results/table4_protocols.csv",
+  "where": {
+   "subset": "distinguishable",
+   "protocol": "P2"
+  },
+  "column": "mean_correct_rate",
+  "format": "pct1",
+  "anchor": "P2: mean"
+ },
+ {
+  "id": "T2_P2_no",
+  "file": "results/table4_protocols.csv",
+  "where": {
+   "subset": "distinguishable",
+   "protocol": "P2"
+  },
+  "column": "mean_no_winner_rate",
+  "format": "pct1",
+  "anchor": "P2: mean"
+ },
+ {
+  "id": "T2_P3_wrong",
+  "file": "results/table4_protocols.csv",
+  "where": {
+   "subset": "distinguishable",
+   "protocol": "P3"
+  },
+  "column": "mean_wrong_rate",
+  "format": "pct1",
+  "anchor": "P3: mean"
+ },
+ {
+  "id": "T2_P3_correct",
+  "file": "results/table4_protocols.csv",
+  "where": {
+   "subset": "distinguishable",
+   "protocol": "P3"
+  },
+  "column": "mean_correct_rate",
+  "format": "pct1",
+  "anchor": "P3: mean"
+ },
+ {
+  "id": "T2_P3_no",
+  "file": "results/table4_protocols.csv",
+  "where": {
+   "subset": "distinguishable",
+   "protocol": "P3"
+  },
+  "column": "mean_no_winner_rate",
+  "format": "pct1",
+  "anchor": "P3: mean"
+ },
+ {
+  "id": "T2_P4_wrong",
+  "file": "results/table4_protocols.csv",
+  "where": {
+   "subset": "distinguishable",
+   "protocol": "P4"
+  },
+  "column": "mean_wrong_rate",
+  "format": "pct1",
+  "anchor": "P4: paired"
+ },
+ {
+  "id": "T2_P4_correct",
+  "file": "results/table4_protocols.csv",
+  "where": {
+   "subset": "distinguishable",
+   "protocol": "P4"
+  },
+  "column": "mean_correct_rate",
+  "format": "pct1",
+  "anchor": "P4: paired"
+ },
+ {
+  "id": "T2_P4_no",
+  "file": "results/table4_protocols.csv",
+  "where": {
+   "subset": "distinguishable",
+   "protocol": "P4"
+  },
+  "column": "mean_no_winner_rate",
+  "format": "pct1",
+  "anchor": "P4: paired"
+ },
+ {
+  "id": "P4_inconclusive_text",
+  "file": "results/table4_protocols.csv",
+  "where": {
+   "subset": "distinguishable",
+   "protocol": "P4"
+  },
+  "column": "mean_no_winner_rate",
+  "format": "pct1",
+  "anchor": "declines to name any winner"
+ },
+ {
+  "id": "RQ4_mean_eta2_split",
+  "file": "results/table3_variance_summary.csv",
+  "where": {
+   "subset": "distinguishable",
+   "quantity": "D"
+  },
+  "column": "mean_eta2_split",
+  "format": "pct1",
+  "anchor": "split seed explains"
+ },
+ {
+  "id": "RQ4_mean_eta2_model",
+  "file": "results/table3_variance_summary.csv",
+  "where": {
+   "subset": "distinguishable",
+   "quantity": "D"
+  },
+  "column": "mean_eta2_model",
+  "format": "pct1",
+  "anchor": "model seed"
+ },
+ {
+  "id": "RQ4_mean_eta2_resid",
+  "file": "results/table3_variance_summary.csv",
+  "where": {
+   "subset": "distinguishable",
+   "quantity": "D"
+  },
+  "column": "mean_eta2_resid",
+  "format": "pct1",
+  "anchor": "residual"
+ },
+ {
+  "id": "E1_mae30",
+  "file": "results/summary.json",
+  "path": "exploratory_E1.main_distinguishable.E1a_p_hat_30.mae",
+  "format": "dec3"
+ },
+ {
+  "id": "E1_mae5",
+  "file": "results/summary.json",
+  "path": "exploratory_E1.main_distinguishable.E1b_p_hat5_median.mae",
+  "format": "dec3"
+ },
+ {
+  "id": "E1_width",
+  "file": "results/summary.json",
+  "path": "exploratory_E1.main_distinguishable.E1b_mean_q90_minus_q10",
+  "format": "dec2"
+ },
+ {
+  "id": "R1_flip",
+  "file": "results/table6_robustness.csv",
+  "where": {
+   "quantity": "H1_mean_flip_rate"
+  },
+  "column": "balanced_accuracy",
+  "format": "pct1",
+  "anchor": "Mean flip rate (H1)"
+ },
+ {
+  "id": "R1_P1",
+  "file": "results/table6_robustness.csv",
+  "where": {
+   "quantity": "H5_wrong_rate_P1"
+  },
+  "column": "balanced_accuracy",
+  "format": "pct1",
+  "anchor": "Wrong verdict P1"
+ },
+ {
+  "id": "R1_P3",
+  "file": "results/table6_robustness.csv",
+  "where": {
+   "quantity": "H5_wrong_rate_P3"
+  },
+  "column": "balanced_accuracy",
+  "format": "pct1",
+  "anchor": "Wrong verdict P1"
+ },
+ {
+  "id": "R1_eta_split",
+  "file": "results/table6_robustness.csv",
+  "where": {
+   "quantity": "H4_eta2_split"
+  },
+  "column": "balanced_accuracy",
+  "format": "dec2",
+  "anchor": "split / model"
+ },
+ {
+  "id": "R1_H3",
+  "file": "results/table6_robustness.csv",
+  "where": {
+   "quantity": "H3_n_min_k_ge5"
+  },
+  "column": [
+   "balanced_accuracy",
+   "balanced_accuracy"
+  ],
+  "format": "frac_slash",
+  "anchor": "needing"
+ },
+ {
+  "id": "App_flip_all",
+  "file": "results/summary.json",
+  "path": "appendix_all.mean_flip_rate",
+  "format": "pct1",
+  "anchor": "over all 15 datasets"
+ },
+ {
+  "id": "App_ci_high_all",
+  "file": "results/summary.json",
+  "path": "appendix_all.spearman_absd_flip.ci_high",
+  "format": "dec2",
+  "anchor": "n=15"
+ },
+ {
+  "id": "App_P1_wrong",
+  "file": "results/table4_protocols.csv",
+  "where": {
+   "subset": "all",
+   "protocol": "P1"
+  },
+  "column": "mean_wrong_rate",
+  "format": "pct1",
+  "anchor": "wrong-verdict rates are"
+ },
+ {
+  "id": "App_P2_wrong",
+  "file": "results/table4_protocols.csv",
+  "where": {
+   "subset": "all",
+   "protocol": "P2"
+  },
+  "column": "mean_wrong_rate",
+  "format": "pct1",
+  "anchor": "wrong-verdict rates are"
+ },
+ {
+  "id": "App_P3_wrong",
+  "file": "results/table4_protocols.csv",
+  "where": {
+   "subset": "all",
+   "protocol": "P3"
+  },
+  "column": "mean_wrong_rate",
+  "format": "pct1",
+  "anchor": "wrong-verdict rates are"
+ },
+ {
+  "id": "App_P4_wrong",
+  "file": "results/table4_protocols.csv",
+  "where": {
+   "subset": "all",
+   "protocol": "P4"
+  },
+  "column": "mean_wrong_rate",
+  "format": "pct1",
+  "anchor": "wrong-verdict rates are"
+ },
+ {
+  "id": "App_P4_inconclusive",
+  "file": "results/table4_protocols.csv",
+  "where": {
+   "subset": "all",
+   "protocol": "P4"
+  },
+  "column": "mean_no_winner_rate",
+  "format": "pct1",
+  "anchor": "inconclusive"
+ },
+ {
+  "id": "App_RQ4_split",
+  "file": "results/table3_variance_summary.csv",
+  "where": {
+   "subset": "all",
+   "quantity": "D"
+  },
+  "column": "mean_eta2_split",
+  "format": "pct1",
+  "anchor": "Over all 15 datasets"
+ },
+ {
+  "id": "App_E1_mae30",
+  "file": "results/summary.json",
+  "path": "exploratory_E1.appendix_all.E1a_p_hat_30.mae",
+  "format": "dec3",
+  "anchor": "mean absolute error"
+ },
+ {
+  "id": "App_E1_mae5",
+  "file": "results/summary.json",
+  "path": "exploratory_E1.appendix_all.E1b_p_hat5_median.mae",
+  "format": "dec3",
+  "anchor": "mean absolute error"
+ }
+]

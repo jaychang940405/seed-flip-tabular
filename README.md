@@ -8,6 +8,7 @@ HW3 — AI-assisted mini-thesis（科技輔助研究方法與研究程式開發�
 
 ```
 .
+├── .claude/skills/      # Agent skills：數字稽核、結果重現、引用檢查
 ├── CLAUDE.md            # 專案規則與協作分工
 ├── README.md
 ├── ai-log.md            # AI 使用紀錄
@@ -82,6 +83,24 @@ python -m venv .venv
 | 原始執行紀錄、環境 | `scripts/run_experiments.py` | `results/raw_runs.csv`、`results/env.txt` |
 
 主結果（平均翻轉率、Spearman ρ、Table 2、Figure 2 中位數、Table 4）只用「可區分」的資料集；全部資料集的版本放附錄（見 `docs/experiment-plan.md` v1.2 第 6 節）。
+
+## Agent skills
+
+`.claude/skills/` 有 3 個 agent skills，把論文的檢查流程包成可重複執行的步驟。在 Claude Code 開啟本 repo 時可直接使用（例如輸入 `/audit-paper-numbers`），也可以不透過 AI 直接跑腳本。三個腳本都不會改動 `results/` 或 `paper/`；結束代碼 0 代表沒有問題。
+
+| Skill | 用途 | 需要的環境 |
+|---|---|---|
+| `audit-paper-numbers` | 核對 `paper/main.tex` 中 40 個主要數字與 `results/` 一致（清單在 `claims.json`），並找出殘留的 `[MOCK]`、TODO、`[待查證]` | Python 標準函式庫 |
+| `reproduce-results` | 在暫存資料夾由 `raw_runs.csv` 重跑分析與 R1，逐格比對 22 個 CSV／JSON（不重新訓練，約 30 秒） | 專案 venv |
+| `check-citations` | 比對 `\cite` 與 `references.bib`；加 `--online` 時查 DOI 與 arXiv 標題 | Python 標準函式庫；`--online` 需網路 |
+
+```bash
+.venv/Scripts/python .claude/skills/audit-paper-numbers/audit.py
+.venv/Scripts/python .claude/skills/reproduce-results/verify_reproduction.py
+.venv/Scripts/python .claude/skills/check-citations/check_citations.py --online
+```
+
+已知限制：`--online` 可能把 ACM（`chen2016xgboost`）和 MIT Press（`dietterich1998tests`）的 DOI 報為 403，原因是出版社網站拒絕自動連線，不代表 DOI 有誤。
 
 ## 編譯論文
 

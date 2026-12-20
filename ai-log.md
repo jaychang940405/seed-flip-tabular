@@ -35,3 +35,5 @@
 | 2026-12-19 | Claude（Project） | 依紀錄與討論串起草 docs/ai-reflection.md 全文（補 Codex、第 4 節改寫段落、各節「我的看法」與第 5 節），推測處標 [請確認] | 同意由 Claude 依紀錄起草，並要求改成我的語氣；交出前自行審閱 | 未發現 |
 | 2026-12-19 | Claude（Project） | 經我同意（僅此一次）直接在舊紀錄中補上 [待填] 欄位；內容只取自紀錄與 handoff，查不到 AI 出錯者填「未發現」 | 同意這次例外修改舊紀錄，CLAUDE.md 規則維持原樣 | 未發現 |
 | 2026-12-20 | Claude Code | 檢查個人資訊後 commit 反思定稿與 ai-log 補填；將移除個人背景的 CLAUDE.md 加回 repo，更新 .gitignore 與 README。補充上一筆：實際填了 24 格 [待填]，另改寫 5 格原有內容（v1.1 紀錄 1 格、Codex 兩筆共 4 格） | 同意保留那 5 格修改、決定刪除個人背景後公開 CLAUDE.md、同意 push | 未發現 |
+| 2026-12-20 | Claude（Project） | 撰寫 3 個 agent skills（論文數字稽核、結果重現驗證、引用檢查）的 SKILL.md 與腳本，並在 Linux 測試 | 決定要做加分 skills 並交由 Claude 實作 | 第一次嘗試把檔案直接寫入 `.claude/skills/` 被遠端工具拒絕，改放 `docs/skills-draft/` 由 Claude Code 搬移 |
+| 2026-12-20 | Claude Code | 把 3 個 agent skills 搬到 .claude/skills/ 並在本機測試（含 --online）；查證 2 個回 403 的 DOI 確實存在；README 新增 Agent skills 一節 | 指定照 handoff 4 點執行，要求 commit 後先看過再 push | Project 寫的 check_citations.py --online 把出版社擋自動連線的 403 誤判為 DOI 無效（2 筆） |
