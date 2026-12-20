@@ -2,6 +2,34 @@
 
 > 開工前先讀 `CLAUDE.md` 與本檔。收工前在最上方新增一筆：完成了什麼、結果在哪個檔案、未解決的問題、下一步由誰做。
 
+## 2026-12-20（反思段落版 commit）— Claude Code
+
+**完成了什麼**
+- 檢查 Project 改成段落式的 `docs/ai-reflection.md`：與列點版相比事實沒有增減，沒有個人資訊、email、金鑰或未填欄位
+- `.gitignore` 加入 `docs/ai-reflection.pdf` 與 `paper/figures/*.png`；`docs/video-script.md` 沒有加入 git，維持只在本機
+- 依 Jay 指示先 commit，列出 git status 與 diff 摘要，Jay 同意後才 push
+
+**下一步由誰做**
+- Jay：錄影片、上傳 YouTube（不公開），12/20 23:59 前繳交
+
+## 2026-12-20（反思改段落式、繳交準備）— Project
+
+**完成了什麼**
+- `docs/ai-reflection.md` 從「事實列點＋我的看法」改成段落式，內容與語氣不變，沒有新增或刪除事實
+- 產生繳交用的 `docs/ai-reflection.pdf`（3 頁），只用來上傳，不進 repo
+- `docs/video-script.md` 改成口語逐字稿（只念 🎤 段落），Jay 已自行微調開場一句
+- Canva 簡報加上一致的設計與完整題目（不在 repo 內）
+
+**結果在哪個檔案**
+- `docs/ai-reflection.md`、`docs/ai-reflection.pdf`、`docs/video-script.md`
+
+**未解決的問題**
+- `paper/figures/` 多了兩張 PNG（fig1、fig2，內容與 PDF 版圖相同，是做簡報用的），論文沒有用到
+
+**下一步由誰做**
+- Claude Code：commit `docs/ai-reflection.md`、`docs/handoff.md`、`ai-log.md` 並 push；`docs/ai-reflection.pdf` 與 `paper/figures/*.png` 不要 add（可加進 .gitignore）；`docs/video-script.md` 維持只在本機
+- Jay：錄影片、上傳 YouTube（不公開），12/20 23:59 前繳交
+
 ## 2026-12-20（反思加入 agent skills 後 push）— Claude Code
 
 **完成了什麼**

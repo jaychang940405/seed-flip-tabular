@@ -39,3 +39,6 @@
 | 2026-12-20 | Claude Code | 把 3 個 agent skills 搬到 .claude/skills/ 並在本機測試（含 --online）；查證 2 個回 403 的 DOI 確實存在；README 新增 Agent skills 一節 | 指定照 handoff 4 點執行，要求 commit 後先看過再 push | Project 寫的 check_citations.py --online 把出版社擋自動連線的 403 誤判為 DOI 無效（2 筆） |
 | 2026-12-20 | Claude Code | 修正 check_citations.py 的 DOI 誤報（改查 DOI 登記系統），用假 DOI 做反向測試，commit 並 push | 決定先修誤報再 push，指定改用 handle API | 未發現 |
 | 2026-12-20 | Claude Code | 檢查反思新增的 agent skills 內容與個人資訊，commit 並 push | 決定在反思中提到 skills、同意 push | 未發現 |
+| 2026-12-20 | Claude（Project） | 將 docs/video-script.md 改寫成可直接念的逐字稿（約 5 分鐘，含每段對應的簡報頁與 skill 示範指令）；用 Canva 產生 10 頁簡報 | 要求逐字稿與 Canva 簡報 | 未發現 |
+| 2026-12-20 | Claude（Project） | 將 ai-reflection.md 由列點改為段落式並轉成繳交用 PDF；逐字稿改為口語版並標註哪些不用念；Canva 簡報加上一致設計與完整題目；整理繳交說明 | 要求段落式、要求逐字稿可直接念、決定各項繳交方式（repo 連結、PDF、YouTube 不公開連結、skills 附 repo 連結） | 未發現 |
+| 2026-12-20 | Claude Code | 檢查段落版反思的內容與個人資訊並 commit；.gitignore 排除反思 PDF 與簡報用 PNG | 指定哪些檔案不進 repo，要求 push 前先看 status 與 diff | 未發現 |
