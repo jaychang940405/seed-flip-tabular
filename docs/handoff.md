@@ -2,6 +2,16 @@
 
 > 開工前先讀 `CLAUDE.md` 與本檔。收工前在最上方新增一筆：完成了什麼、結果在哪個檔案、未解決的問題、下一步由誰做。
 
+## 2026-12-20（繳交前最後確認）— Claude Code
+
+**完成了什麼**
+- 影片已錄製：`HW3_seed-flip-tabular_video.mp4` 只在本機，已由 `.gitignore` 排除
+- `docs/ai-reflection.md` 開頭的來源說明句已刪除（`03e0178`），沒有個人資訊
+- 確認影片、`docs/ai-reflection.pdf`、`paper/figures/*.png` 都被忽略；`docs/video-script.md` 維持只在本機
+
+**下一步由誰做**
+- Jay：12/20 23:59 前繳交（註明影片不同意公開分享）
+
 ## 2026-12-20（.gitignore 排除影片）— Claude Code
 
 **完成了什麼**

@@ -44,3 +44,4 @@
 | 2026-12-20 | Claude Code | 檢查段落版反思的內容與個人資訊並 commit；.gitignore 排除反思 PDF 與簡報用 PNG | 指定哪些檔案不進 repo，要求 push 前先看 status 與 diff | 未發現 |
 | 2026-12-20 | Claude Code | 確認反思只刪除開頭引言一行，commit 並 push | 決定刪除引言 | 未發現 |
 | 2026-12-20 | Claude Code | .gitignore 排除影片檔，確認影片未進 repo 後 commit 並 push | 決定影片只留在本機 | 未發現 |
+| 2026-12-20 | Claude Code | 繳交前最後確認：忽略清單、反思刪除來源說明句、遠端一致、論文數字稽核 | 錄製影片（只在本機、已 gitignore）、決定刪除反思的來源說明句 | 未發現 |
