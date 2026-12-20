@@ -42,3 +42,4 @@
 | 2026-12-20 | Claude（Project） | 將 docs/video-script.md 改寫成可直接念的逐字稿（約 5 分鐘，含每段對應的簡報頁與 skill 示範指令）；用 Canva 產生 10 頁簡報 | 要求逐字稿與 Canva 簡報 | 未發現 |
 | 2026-12-20 | Claude（Project） | 將 ai-reflection.md 由列點改為段落式並轉成繳交用 PDF；逐字稿改為口語版並標註哪些不用念；Canva 簡報加上一致設計與完整題目；整理繳交說明 | 要求段落式、要求逐字稿可直接念、決定各項繳交方式（repo 連結、PDF、YouTube 不公開連結、skills 附 repo 連結） | 未發現 |
 | 2026-12-20 | Claude Code | 檢查段落版反思的內容與個人資訊並 commit；.gitignore 排除反思 PDF 與簡報用 PNG | 指定哪些檔案不進 repo，要求 push 前先看 status 與 diff | 未發現 |
+| 2026-12-20 | Claude Code | 確認反思只刪除開頭引言一行，commit 並 push | 決定刪除引言 | 未發現 |

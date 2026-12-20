@@ -1,7 +1,5 @@
 # AI Usage Reflection（HW3）
 
-> 內容根據 repo 中的 `ai-log.md`、`docs/handoff.md`，以及我和 Claude 的對話紀錄整理。
-
 ## 1. 使用的工具與分工
 
 這次我用了三個 AI 工具，各自負責一條線。Claude Projects 負責論文線：選題、查證文獻、寫實驗規格（`docs/experiment-plan.md`）、寫論文（`paper/`），也負責獨立核對結果。Claude Code 負責程式線：實作 `src/` 和 `scripts/`、跑實驗、產生 `results/` 和圖，以及所有 git 操作。Codex 則是站在審稿人的角度，檢視 Introduction、Limitations 和 Conclusion（`docs/review-codex.md`），再依照我挑的建議寫出改寫稿（`docs/rewrite-draft.md`）。三個工具彼此不會直接溝通，而是透過 `CLAUDE.md`（規則）、`docs/handoff.md`（交接）和 `ai-log.md`（紀錄）協作，規格要改一定要先經過我確認。整個時程是 12/15 建好架構，12/16 選題和寫規格，12/17 跑完實驗，12/19 做完穩健性檢查、Codex 審稿並定稿。加分項的部分，我把三個檢查流程包成 `.claude/skills/` 底下的 agent skills：論文數字稽核（40 個數字對 `results/`）、結果重現驗證（從 `raw_runs.csv` 重新產生結果並逐格比對），以及引用檢查（比對 `\cite` 和 `references.bib`，也可以線上查 DOI 和 arXiv）。
