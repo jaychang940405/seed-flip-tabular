@@ -92,15 +92,13 @@ python -m venv .venv
 |---|---|---|
 | `audit-paper-numbers` | 核對 `paper/main.tex` 中 40 個主要數字與 `results/` 一致（清單在 `claims.json`），並找出殘留的 `[MOCK]`、TODO、`[待查證]` | Python 標準函式庫 |
 | `reproduce-results` | 在暫存資料夾由 `raw_runs.csv` 重跑分析與 R1，逐格比對 22 個 CSV／JSON（不重新訓練，約 30 秒） | 專案 venv |
-| `check-citations` | 比對 `\cite` 與 `references.bib`；加 `--online` 時查 DOI 與 arXiv 標題 | Python 標準函式庫；`--online` 需網路 |
+| `check-citations` | 比對 `\cite` 與 `references.bib`；加 `--online` 時向 doi.org 確認 DOI 已登記，並比對 arXiv 標題 | Python 標準函式庫；`--online` 需網路 |
 
 ```bash
 .venv/Scripts/python .claude/skills/audit-paper-numbers/audit.py
 .venv/Scripts/python .claude/skills/reproduce-results/verify_reproduction.py
 .venv/Scripts/python .claude/skills/check-citations/check_citations.py --online
 ```
-
-已知限制：`--online` 可能把 ACM（`chen2016xgboost`）和 MIT Press（`dietterich1998tests`）的 DOI 報為 403，原因是出版社網站拒絕自動連線，不代表 DOI 有誤。
 
 ## 編譯論文
 

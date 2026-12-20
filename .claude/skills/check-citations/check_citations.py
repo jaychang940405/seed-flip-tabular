@@ -3,8 +3,9 @@
 Offline checks (always): cited keys missing from the .bib, .bib entries never cited,
 duplicate keys, entries with no DOI / arXiv eprint / URL to verify them by, and leftover
 [待查證] or [MOCK] markers in either file.
-Online check (--online): each DOI must resolve at doi.org and each arXiv eprint must have
-an abstract page whose title matches the .bib title.
+Online check (--online): each DOI must be registered (doi.org handle API, so publisher sites
+that block scripts do not matter) and each arXiv eprint must have an abstract page whose
+title matches the .bib title.
 
 Usage (from the repo root):
     python .claude/skills/check-citations/check_citations.py [--online]
@@ -13,6 +14,7 @@ Exit code 0 = no problems.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 import urllib.request
@@ -49,6 +51,16 @@ def fetch(url: str) -> tuple[int, str]:
         return getattr(e, "code", 0) or 0, str(e)
 
 
+def doi_registered(doi: str) -> tuple[bool, str]:
+    """Ask the DOI registry itself; responseCode 1 means the DOI exists."""
+    code, body = fetch(f"https://doi.org/api/handles/{doi}")
+    try:
+        rc = json.loads(body).get("responseCode")
+    except (ValueError, AttributeError):
+        return False, f"HTTP {code}"
+    return rc == 1, f"responseCode {rc}"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--online", action="store_true")
@@ -79,11 +91,10 @@ def main() -> int:
     if args.online:
         for e in entries:
             if "doi" in e:
-                code, _ = fetch(f"https://doi.org/{e['doi']}")
-                ok = 200 <= code < 400
-                print(f"{'OK  ' if ok else 'FAIL'} {e['key']}: doi {e['doi']} -> {code}")
+                ok, info = doi_registered(e["doi"])
+                print(f"{'OK  ' if ok else 'FAIL'} {e['key']}: doi {e['doi']} -> {info}")
                 if not ok:
-                    problems.append(f"{e['key']}: DOI did not resolve ({code})")
+                    problems.append(f"{e['key']}: DOI not confirmed by doi.org ({info})")
             if "eprint" in e:
                 code, html = fetch(f"https://arxiv.org/abs/{e['eprint']}")
                 m = re.search(r'<meta name="citation_title" content="([^"]+)"', html)

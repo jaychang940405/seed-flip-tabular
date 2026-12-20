@@ -2,6 +2,20 @@
 
 > 開工前先讀 `CLAUDE.md` 與本檔。收工前在最上方新增一筆：完成了什麼、結果在哪個檔案、未解決的問題、下一步由誰做。
 
+## 2026-12-20（修正 DOI 檢查誤報並 push）— Claude Code
+
+**完成了什麼**
+- `check_citations.py` 的 DOI 檢查改查 `https://doi.org/api/handles/<DOI>`，`responseCode` 為 1 才算通過，不再連到出版社網站；`SKILL.md` 與 README 的說明同步更新
+- 重跑 `--online`：10 筆文獻全過（8 個 arXiv 標題、3 個 DOI），0 problem；反向測試 2 個假 DOI 都判為失敗
+- 依 Jay 指示連同 `f9caa99` 一般 push 到 origin main
+
+**未解決的問題**
+- DOI 檢查只確認已登記，不比對標題；`dietterich1998tests` 與 `nadeau2003inference` 沒有 arXiv 編號，這次另外用 Crossref 查過標題與作者，都正確
+- `reproduce-results/SKILL.md` 寫約 10 秒，本機實測約 30 秒
+
+**下一步由誰做**
+- Jay：決定論文與反思是否提到 skills；錄影片並繳交（12/20 23:59 截止）
+
 ## 2026-12-20（agent skills 安裝與本機測試）— Claude Code
 
 **完成了什麼**

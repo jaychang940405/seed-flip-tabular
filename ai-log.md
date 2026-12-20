@@ -37,3 +37,4 @@
 | 2026-12-20 | Claude Code | 檢查個人資訊後 commit 反思定稿與 ai-log 補填；將移除個人背景的 CLAUDE.md 加回 repo，更新 .gitignore 與 README。補充上一筆：實際填了 24 格 [待填]，另改寫 5 格原有內容（v1.1 紀錄 1 格、Codex 兩筆共 4 格） | 同意保留那 5 格修改、決定刪除個人背景後公開 CLAUDE.md、同意 push | 未發現 |
 | 2026-12-20 | Claude（Project） | 撰寫 3 個 agent skills（論文數字稽核、結果重現驗證、引用檢查）的 SKILL.md 與腳本，並在 Linux 測試 | 決定要做加分 skills 並交由 Claude 實作 | 第一次嘗試把檔案直接寫入 `.claude/skills/` 被遠端工具拒絕，改放 `docs/skills-draft/` 由 Claude Code 搬移 |
 | 2026-12-20 | Claude Code | 把 3 個 agent skills 搬到 .claude/skills/ 並在本機測試（含 --online）；查證 2 個回 403 的 DOI 確實存在；README 新增 Agent skills 一節 | 指定照 handoff 4 點執行，要求 commit 後先看過再 push | Project 寫的 check_citations.py --online 把出版社擋自動連線的 403 誤判為 DOI 無效（2 筆） |
+| 2026-12-20 | Claude Code | 修正 check_citations.py 的 DOI 誤報（改查 DOI 登記系統），用假 DOI 做反向測試，commit 並 push | 決定先修誤報再 push，指定改用 handle API | 未發現 |

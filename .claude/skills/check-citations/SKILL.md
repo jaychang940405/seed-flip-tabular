@@ -1,6 +1,6 @@
 ---
 name: check-citations
-description: Cross-check \cite keys in paper/main.tex against paper/references.bib and verify each reference online (DOI resolves, arXiv title matches). Use after adding or editing references and before submission.
+description: Cross-check \cite keys in paper/main.tex against paper/references.bib and verify each reference online (DOI is registered, arXiv title matches). Use after adding or editing references and before submission.
 ---
 
 # Check citations
@@ -18,8 +18,9 @@ python .claude/skills/check-citations/check_citations.py --online   # also query
 
 Offline it reports: cited keys missing from the `.bib`, entries never cited, duplicate keys,
 entries without a DOI, arXiv eprint or URL, and leftover `[待查證]` / `[MOCK]` markers.
-`--online` also checks that every DOI resolves and that every arXiv abstract page carries
-the same title as the `.bib` entry.
+`--online` also checks that every DOI is registered (doi.org handle API, `responseCode` 1; it
+never contacts publisher sites) and that every arXiv abstract page carries the same title as
+the `.bib` entry. The DOI check does not compare titles.
 
 ## When something fails
 
