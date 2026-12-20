@@ -2,6 +2,18 @@
 
 > 開工前先讀 `CLAUDE.md` 與本檔。收工前在最上方新增一筆：完成了什麼、結果在哪個檔案、未解決的問題、下一步由誰做。
 
+## 2026-12-20（反思加入 agent skills 後 push）— Claude Code
+
+**完成了什麼**
+- 檢查 Project 更新的 `docs/ai-reflection.md`（第 1、5 節加入 agent skills）：沒有個人資訊、email、金鑰或未填欄位，skills 的描述與實際一致
+- 依 Jay 指示 commit 並一般 push 到 origin main
+
+**未解決的問題**
+- 論文的 AI Usage Statement 沒有提到 skills；若要加，需重新編譯 `paper/main.pdf`
+
+**下一步由誰做**
+- Jay：決定論文是否提到 skills；錄影片並繳交（12/20 23:59 截止，註明不同意公開分享）
+
 ## 2026-12-20（修正 DOI 檢查誤報並 push）— Claude Code
 
 **完成了什麼**

@@ -7,6 +7,7 @@
 - Claude Projects（論文線）：選題、文獻查證、實驗規格（`docs/experiment-plan.md`）、論文撰寫（`paper/`）、獨立核對結果
 - Claude Code（程式線）：實作 `src/`、`scripts/`，跑實驗、產生 `results/` 與圖、git 操作
 - Codex（OpenAI）：以審稿人角度檢視 Introduction、Limitations、Conclusion（`docs/review-codex.md`），並依我挑選的建議寫出改寫稿（`docs/rewrite-draft.md`）
+- Agent skills（加分項）：把三個檢查流程包成 `.claude/skills/`：論文數字稽核（40 個數字對 `results/`）、結果重現驗證（從 `raw_runs.csv` 重新產生並逐格比對）、引用檢查（比對 `\cite` 與 `references.bib`，可線上查 DOI 與 arXiv）
 - 三個工具不直接溝通，透過 `CLAUDE.md`（規則）、`docs/handoff.md`（交接）、`ai-log.md`（紀錄）協作；規格變更需我確認
 - 時程：12/15 建架構 → 12/16 選題與規格 → 12/17 跑完實驗 → 12/19 穩健性檢查、Codex 審稿與定稿
 
@@ -56,4 +57,5 @@
 1. **AI 做出來的東西一定要有人驗證。** 這次最有用的是讓另一個 AI 從原始資料重算，再加上我自己核對。下次一開始就把「誰驗證什麼」寫進規格。
 2. **先寫規格、先試跑，再全部跑。** 試跑抓到 MLP 沒收斂，要是直接跑完整實驗，不只浪費時間，結論也可能是錯的。
 3. **重要的決定要自己做。** AI 給選項和優缺點，我來決定並記在 `ai-log.md`，這樣論文裡每個主張我才講得出理由。
-4. **檔案要有固定負責人。** 舊圖跑進 PDF、規格還沒確認就先更新 handoff，都是好幾方同時改檔造成的，下次會更早分清楚。
+4. **把重複做的檢查寫成 skill。** 這次「論文數字對 results/」我和 AI 手動對了好幾輪，最後才包成 skill，一個指令就能檢查。下次一開始就先寫好，每次改論文都跑一次。
+5. **檔案要有固定負責人。** 舊圖跑進 PDF、規格還沒確認就先更新 handoff，都是好幾方同時改檔造成的，下次會更早分清楚。
